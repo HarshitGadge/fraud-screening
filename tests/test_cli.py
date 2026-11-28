@@ -29,7 +29,8 @@ def test_train_end_to_end_on_synthetic_data(tmp_path, raw_postings, capsys):
     assert m["data"]["postings"] == len(raw_postings)
     assert m["data"]["train_postings"] + m["data"]["test_postings"] == len(raw_postings)
     for model in ("logistic_regression", "lightgbm"):
-        assert 0 <= m["test"][model]["pr_auc"] <= 1
+        # average precision can land a float ulp above 1.0 on a perfect ranking (seen with older numpy on 3.10)
+        assert 0 <= m["test"][model]["pr_auc"] <= 1 + 1e-9
     # the synthetic scams are easy, so a working pipeline ranks them well
     assert m["test"][m["selected_model"]]["roc_auc"] > 0.9
     assert (out / "model.joblib").exists()
