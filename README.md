@@ -1,5 +1,7 @@
 # Screening Fraudulent Job Postings: Rules vs. Machine Learning Under a Review Budget
 
+[![CI](https://github.com/HarshitGadge/fraud-screening/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshitGadge/fraud-screening/actions/workflows/ci.yml)
+
 A trust & safety team can only manually review a small share of new job postings. This project answers:
 **which postings should reviewers look at first, and how much fraud does each approach catch for the same review effort?**
 
@@ -9,6 +11,8 @@ evaluated on **companies the model has never seen**, and turns the result into a
 ![Precision vs recall on held-out posters](images/pr_curve_test.png)
 
 ## Headline results (held-out test set: 3,576 postings from unseen posters, 173 fraudulent)
+
+Every number in this section comes from [`results/metrics.json`](results/metrics.json), written by `fraud-screening train` (see [Run it](#run-it)).
 
 | Review budget | Postings reviewed | Share of queue that is fraud | Share of all fraud caught |
 |---|---|---|---|
@@ -31,7 +35,7 @@ The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **
 
 1. **Missing information is the strongest signal.** In the training set, postings with no company profile are fraudulent
    17.6% of the time vs 2.0% when a profile exists; postings without a company logo, 15.3% vs 2.0%.
-2. **A random train/test split overstates performance.** 400 of the 866 fraud cases share a description with another posting,
+2. **A random train/test split overstates performance.** 400 of the 866 fraud cases share the opening of their description (first 300 characters, ignoring case and punctuation) with another posting,
    and fraud comes from a small number of repeat posters. With the *same* logistic regression, a random split gives PR-AUC **0.957**;
    holding out unseen posters gives **0.837**. All headline numbers above use the grouped split.
 3. **Rules catch most fraud but cost 4× the review effort.** The six SQL rules flag 20% of postings to catch 94% of fraud (23% precision).
@@ -51,7 +55,7 @@ The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **
 |---|---|---|
 | 1 | Split by **poster** (company profile text, or description when the profile is missing) with `StratifiedGroupKFold`; 20% of posters held out | notebook §1 |
 | 2 | Profile fraud rates by segment and missing fields (training set only) | §2 |
-| 3 | Six transparent screening rules in SQL; precision, recall and alert volume per rule | `sql/rules.sql`, §3 |
+| 3 | Six transparent screening rules in SQL; precision, recall and alert volume per rule | `src/fraud_screening/sql/rules.sql`, §3 |
 | 4 | TF-IDF (word 1–2-grams) on title/profile/description/requirements/benefits + one-hot metadata + missing-field flags; logistic regression vs LightGBM, 5-fold grouped CV, selected on PR-AUC | §4 |
 | 5 | Single evaluation on held-out posters; comparison with a random split to quantify leakage | §5 |
 | 6 | Precision/recall at fixed review budgets; rules vs model at equal volume | §6 |
@@ -75,22 +79,44 @@ This version rebuilds the analysis to be reproducible and decision-oriented:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[dev]"
 # download data/fake_job_postings.csv (see data/README.md)
-jupyter nbconvert --to notebook --execute fraud_screening.ipynb   # ~8 min on 2 CPU cores
+fraud-screening train            # about 5 minutes on 4 CPU cores; writes results/metrics.json
+pytest                           # unit tests on synthetic postings, no download needed
 ```
 
-`fraud_screening.py` is the same notebook in plain-text (jupytext percent) format, for readable diffs.
+`fraud-screening train` checks the CSV's SHA-256 against the published dataset before running, so a different file can't silently change the results
+(`--no-verify` runs it on other data). `--save-model` also writes the fitted featurizer and selected model to `results/model.joblib`.
+
+The notebook calls the same package, so its tables match `results/metrics.json`:
+
+```bash
+pip install -e ".[notebook]"
+jupyter nbconvert --to notebook --execute analysis.ipynb
+```
+
+`analysis.py` is the same notebook in plain-text (jupytext percent) format, for readable diffs.
+
+CI runs ruff and the test suite on Python 3.10 to 3.13 for every pull request.
 
 ## Repository layout
 
 ```
-fraud_screening.ipynb      analysis notebook (executed, with outputs)
-fraud_screening.py         same notebook as a script (jupytext)
-sql/rules.sql              screening rules, run in DuckDB
+src/fraud_screening/       the pipeline as a package
+  data.py                  load the CSV, verify its checksum, derive country and poster
+  split.py                 train/test split and CV folds grouped by poster
+  rules.py, sql/rules.sql  screening rules run in DuckDB, with per-rule precision/recall
+  features.py              TF-IDF text + one-hot metadata + missing-field flags
+  models.py                logistic regression and LightGBM
+  evaluate.py              PR-AUC, ROC-AUC, precision/recall at a review budget
+  pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
+tests/                     unit and end-to-end tests on synthetic postings
+results/metrics.json       output of the last full run; source of the README numbers
+analysis.ipynb             analysis notebook (executed, with outputs)
+analysis.py                same notebook as a script (jupytext)
 images/                    charts used in this README
 data/README.md             where to get the dataset
 archive/                   original team course notebook
 ```
 
-Tools: Python, pandas, scikit-learn, LightGBM, DuckDB (SQL), matplotlib/seaborn, Jupyter.
+Tools: Python, pandas, scikit-learn, LightGBM, DuckDB (SQL), pytest, GitHub Actions, matplotlib/seaborn, Jupyter.

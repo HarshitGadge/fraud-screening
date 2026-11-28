@@ -1,0 +1,130 @@
+{
+  "version": "0.2.0",
+  "seed": 42,
+  "data": {
+    "postings": 17880,
+    "fraud": 866,
+    "posters": 4422,
+    "fraud_sharing_description_opening": 400,
+    "train_postings": 14304,
+    "train_fraud": 693,
+    "test_postings": 3576,
+    "test_fraud": 173
+  },
+  "rules_train": [
+    {
+      "rule": "r1_no_logo_no_profile",
+      "flagged": 2081,
+      "flag_rate": 0.1454837807606264,
+      "precision": 0.21768380586256608,
+      "recall": 0.6536796536796536
+    },
+    {
+      "rule": "r2_no_logo_no_screening_qs",
+      "flagged": 2242,
+      "flag_rate": 0.15673937360178972,
+      "precision": 0.16904549509366637,
+      "recall": 0.5468975468975469
+    },
+    {
+      "rule": "r3_high_risk_industry",
+      "flagged": 368,
+      "flag_rate": 0.025727069351230425,
+      "precision": 0.27445652173913043,
+      "recall": 0.14574314574314573
+    },
+    {
+      "rule": "r4_remote_entry_no_logo",
+      "flagged": 58,
+      "flag_rate": 0.004054809843400447,
+      "precision": 0.4827586206896552,
+      "recall": 0.04040404040404041
+    },
+    {
+      "rule": "r5_low_edu_with_salary_bait",
+      "flagged": 416,
+      "flag_rate": 0.029082774049217,
+      "precision": 0.18028846153846154,
+      "recall": 0.10822510822510822
+    },
+    {
+      "rule": "r6_scam_phrasing",
+      "flagged": 619,
+      "flag_rate": 0.04327460850111857,
+      "precision": 0.28917609046849757,
+      "recall": 0.2582972582972583
+    },
+    {
+      "rule": "ANY rule fires",
+      "flagged": 3812,
+      "flag_rate": 0.26649888143176736,
+      "precision": 0.14664218258132214,
+      "recall": 0.8066378066378066
+    }
+  ],
+  "cv": {
+    "logistic_regression": {
+      "roc_auc_mean": 0.9173416151955387,
+      "roc_auc_sd": 0.030091942939962774,
+      "pr_auc_mean": 0.6631349817882282,
+      "pr_auc_sd": 0.09009623160703825
+    },
+    "lightgbm": {
+      "roc_auc_mean": 0.9106355871380025,
+      "roc_auc_sd": 0.041709810754521966,
+      "pr_auc_mean": 0.6633377893918035,
+      "pr_auc_sd": 0.11840555638027639
+    }
+  },
+  "selected_model": "lightgbm",
+  "test": {
+    "logistic_regression": {
+      "roc_auc": 0.9788252120281493,
+      "pr_auc": 0.8367410043391935
+    },
+    "lightgbm": {
+      "roc_auc": 0.9749982589316805,
+      "pr_auc": 0.842258007300302
+    }
+  },
+  "leakage": {
+    "random_split_logistic_regression": {
+      "roc_auc": 0.9935368146772908,
+      "pr_auc": 0.9567152112621525
+    },
+    "grouped_split_logistic_regression": {
+      "roc_auc": 0.9788252120281493,
+      "pr_auc": 0.8367410043391935
+    }
+  },
+  "budgets": {
+    "top_2pct": {
+      "reviews": 72,
+      "precision": 0.9722222222222222,
+      "recall": 0.4046242774566474
+    },
+    "top_5pct": {
+      "reviews": 179,
+      "precision": 0.7430167597765364,
+      "recall": 0.7687861271676301
+    },
+    "top_10pct": {
+      "reviews": 358,
+      "precision": 0.4441340782122905,
+      "recall": 0.9190751445086706
+    }
+  },
+  "rules_vs_model": {
+    "rules_any": {
+      "reviews": 720,
+      "precision": 0.2263888888888889,
+      "recall": 0.9421965317919075
+    },
+    "model_same_volume": {
+      "reviews": 720,
+      "precision": 0.23055555555555557,
+      "recall": 0.9595375722543352
+    }
+  },
+  "runtime_seconds": 323.5
+}
