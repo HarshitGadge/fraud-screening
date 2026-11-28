@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check src tests
+      - run: pytest --cov=fraud_screening --cov-report=term-missing
+      - name: Metrics file matches the documented schema
+        run: |
+          python - <<'PY'
+          import json
+          m = json.load(open("results/metrics.json"))
+          assert m["data"]["postings"] == 17880 and m["data"]["fraud"] == 866
+          for k in ("cv", "test", "leakage", "budgets", "rules_vs_model", "selected_model"):
+              assert k in m, k
+          print("results/metrics.json ok:", m["selected_model"], round(m["test"][m["selected_model"]]["pr_auc"], 3))
+          PY

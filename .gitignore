@@ -2,3 +2,7 @@ data/*.csv
 .ipynb_checkpoints/
 __pycache__/
 .venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+results/*.joblib
