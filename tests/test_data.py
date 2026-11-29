@@ -19,30 +19,54 @@ def test_poster_uses_profile_when_present_else_description():
             {"company_profile": None, "description": "Earn $$$ fast"},
         ]
     )
-    for c in [
-        "job_id",
-        "title",
-        "location",
-        "department",
-        "salary_range",
-        "requirements",
-        "benefits",
-        "telecommuting",
-        "has_company_logo",
-        "has_questions",
-        "employment_type",
-        "required_experience",
-        "required_education",
-        "industry",
-        "function",
-        "fraudulent",
-    ]:
+    for c in REQUIRED:
         df[c] = None
     out = add_derived_columns(df)
     # case and punctuation differences collapse to the same poster
     assert out.poster[0] == out.poster[1]
     assert out.poster[0].startswith("c:acme inc")
     assert out.poster[2].startswith("d:earn")
+
+
+REQUIRED = [
+    "job_id",
+    "title",
+    "location",
+    "department",
+    "salary_range",
+    "requirements",
+    "benefits",
+    "telecommuting",
+    "has_company_logo",
+    "has_questions",
+    "employment_type",
+    "required_experience",
+    "required_education",
+    "industry",
+    "function",
+    "fraudulent",
+]
+
+
+def test_shared_description_links_postings_with_and_without_a_profile():
+    ad = "Offshore drilling crew wanted, travel paid, send your passport copy to apply today"
+    df = pd.DataFrame(
+        [
+            {"company_profile": "Big Oil Co builds rigs", "description": ad},
+            {"company_profile": None, "description": ad},
+            {"company_profile": None, "description": "An unrelated bakery job with long enough text to link"},
+            {"company_profile": "Small Shop Ltd", "description": "see website"},
+            {"company_profile": "Other Firm LLC", "description": "see website"},
+        ]
+    )
+    for c in REQUIRED:
+        df[c] = None
+    out = add_derived_columns(df)
+    # the same ad with and without a profile is one poster, so it can't straddle the split
+    assert out.poster[0] == out.poster[1]
+    assert out.poster[2] != out.poster[0]
+    # short boilerplate descriptions don't link postings
+    assert out.poster[3] != out.poster[4]
 
 
 def test_missing_columns_are_reported(raw_postings):

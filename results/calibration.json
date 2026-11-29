@@ -6,175 +6,175 @@
   "test_fraud": 173,
   "calibration": {
     "raw": {
-      "brier": 0.02082967099248128,
-      "ece": 0.019798806049852385,
-      "mean_predicted": 0.02859887059219132,
-      "pr_auc": 0.842258007300302,
+      "brier": 0.026664731346727512,
+      "ece": 0.019005595032544304,
+      "mean_predicted": 0.02937421842034796,
+      "pr_auc": 0.638621324851819,
       "reliability": [
         {
-          "mean_predicted": 1.0851192276681146e-06,
+          "mean_predicted": 6.469906803831411e-07,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 4.020040874410967e-06,
+          "mean_predicted": 2.1717956900301395e-06,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 9.604105949195685e-06,
-          "observed_rate": 0.002793296089385475,
-          "postings": 358
-        },
-        {
-          "mean_predicted": 2.458435739853518e-05,
+          "mean_predicted": 5.85845880099429e-06,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 6.820387907520476e-05,
-          "observed_rate": 0.0,
+          "mean_predicted": 1.6308924232898246e-05,
+          "observed_rate": 0.0111731843575419,
           "postings": 358
         },
         {
-          "mean_predicted": 0.00013699982170698786,
-          "observed_rate": 0.002793296089385475,
+          "mean_predicted": 4.89599999534128e-05,
+          "observed_rate": 0.055865921787709494,
           "postings": 358
         },
         {
-          "mean_predicted": 0.00022566723967382924,
-          "observed_rate": 0.008403361344537815,
-          "postings": 357
+          "mean_predicted": 0.00014997630829722855,
+          "observed_rate": 0.025139664804469275,
+          "postings": 358
         },
         {
-          "mean_predicted": 0.0002886520595813521,
+          "mean_predicted": 0.000430627689224412,
           "observed_rate": 0.0056022408963585435,
           "postings": 357
         },
         {
-          "mean_predicted": 0.0014283472204302586,
-          "observed_rate": 0.0196078431372549,
+          "mean_predicted": 0.0010222027600823955,
+          "observed_rate": 0.011204481792717087,
           "postings": 357
         },
         {
-          "mean_predicted": 0.28428151049880507,
-          "observed_rate": 0.44537815126050423,
+          "mean_predicted": 0.001565305732268157,
+          "observed_rate": 0.0056022408963585435,
+          "postings": 357
+        },
+        {
+          "mean_predicted": 0.29099318265361784,
+          "observed_rate": 0.3697478991596639,
           "postings": 357
         }
       ]
     },
     "platt": {
-      "brier": 0.018237651850879593,
-      "ece": 0.01923415387561601,
-      "mean_predicted": 0.05089308877787507,
-      "pr_auc": 0.842258007300302,
+      "brier": 0.025776878465297685,
+      "ece": 0.025078030770797878,
+      "mean_predicted": 0.0647322092165658,
+      "pr_auc": 0.638621324851819,
       "reliability": [
         {
-          "mean_predicted": 0.002188899728023495,
+          "mean_predicted": 0.002350642618549731,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.0036566227901321797,
+          "mean_predicted": 0.0033390531137280125,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.005458222212698095,
-          "observed_rate": 0.002793296089385475,
-          "postings": 358
-        },
-        {
-          "mean_predicted": 0.008342018924340342,
+          "mean_predicted": 0.005376400783523337,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.013267793235341468,
-          "observed_rate": 0.0,
+          "mean_predicted": 0.00875511696973992,
+          "observed_rate": 0.0111731843575419,
           "postings": 358
         },
         {
-          "mean_predicted": 0.018303637672856678,
-          "observed_rate": 0.002793296089385475,
+          "mean_predicted": 0.014795512759396732,
+          "observed_rate": 0.055865921787709494,
           "postings": 358
         },
         {
-          "mean_predicted": 0.022826516090554604,
-          "observed_rate": 0.008403361344537815,
-          "postings": 357
+          "mean_predicted": 0.025057389994419345,
+          "observed_rate": 0.025139664804469275,
+          "postings": 358
         },
         {
-          "mean_predicted": 0.025567849797313438,
+          "mean_predicted": 0.04136941700679559,
           "observed_rate": 0.0056022408963585435,
           "postings": 357
         },
         {
-          "mean_predicted": 0.048389259352321384,
-          "observed_rate": 0.0196078431372549,
+          "mean_predicted": 0.061094782188210725,
+          "observed_rate": 0.011204481792717087,
           "postings": 357
         },
         {
-          "mean_predicted": 0.3616419484740594,
-          "observed_rate": 0.44537815126050423,
+          "mean_predicted": 0.07474914683881777,
+          "observed_rate": 0.0056022408963585435,
+          "postings": 357
+        },
+        {
+          "mean_predicted": 0.41135541179460583,
+          "observed_rate": 0.3697478991596639,
           "postings": 357
         }
       ]
     },
     "isotonic": {
-      "brier": 0.01847058288945944,
-      "ece": 0.02542335513661326,
-      "mean_predicted": 0.05542151777567033,
-      "pr_auc": 0.8209063975346855,
+      "brier": 0.02604015031114961,
+      "ece": 0.021655334488215657,
+      "mean_predicted": 0.0645076934114765,
+      "pr_auc": 0.6003913339068161,
       "reliability": [
         {
-          "mean_predicted": 0.0,
+          "mean_predicted": 0.0007759155803848539,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.002099726918647767,
+          "mean_predicted": 0.004604193745252974,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.006618863761720905,
-          "observed_rate": 0.002793296089385475,
-          "postings": 358
-        },
-        {
-          "mean_predicted": 0.014979505274954386,
+          "mean_predicted": 0.009184350573557603,
           "observed_rate": 0.0,
           "postings": 358
         },
         {
-          "mean_predicted": 0.023716965285519132,
-          "observed_rate": 0.00558659217877095,
+          "mean_predicted": 0.01525771995557315,
+          "observed_rate": 0.01675977653631285,
           "postings": 358
         },
         {
-          "mean_predicted": 0.029109589041095892,
-          "observed_rate": 0.0,
+          "mean_predicted": 0.021390374331550804,
+          "observed_rate": 0.04748603351955307,
           "postings": 358
         },
         {
-          "mean_predicted": 0.0395142798170762,
+          "mean_predicted": 0.027080834529129395,
+          "observed_rate": 0.01675977653631285,
+          "postings": 358
+        },
+        {
+          "mean_predicted": 0.03389964987347073,
+          "observed_rate": 0.022408963585434174,
+          "postings": 357
+        },
+        {
+          "mean_predicted": 0.04794024697642588,
+          "observed_rate": 0.0028011204481792717,
+          "postings": 357
+        },
+        {
+          "mean_predicted": 0.0775623268698061,
           "observed_rate": 0.011204481792717087,
           "postings": 357
         },
         {
-          "mean_predicted": 0.04086425551902301,
-          "observed_rate": 0.008403361344537815,
-          "postings": 357
-        },
-        {
-          "mean_predicted": 0.04470496036762408,
-          "observed_rate": 0.011204481792717087,
-          "postings": 357
-        },
-        {
-          "mean_predicted": 0.3533241310886107,
-          "observed_rate": 0.44537815126050423,
+          "mean_predicted": 0.4082461753820039,
+          "observed_rate": 0.36694677871148457,
           "postings": 357
         }
       ]
@@ -184,60 +184,60 @@
     {
       "miss_cost": 10,
       "review_cost": 1,
-      "threshold_from_train": 0.10416666666666667,
-      "threshold_rules_plus_model": 0.08518518518518518,
+      "threshold_from_train": 0.10576923076923077,
+      "threshold_rules_plus_model": 0.10576923076923077,
       "threshold_bayes": 0.1,
       "train_oof_cost_per_1000": {
-        "model_cutoff": 243.91778523489933,
-        "top5pct": 245.73545861297538,
-        "rules": 360.17897091722597,
-        "rules_plus_model": 335.92002237136467
+        "model_cutoff": 237.76565995525726,
+        "top5pct": 241.54082774049218,
+        "rules": 340.81375838926175,
+        "rules_plus_model": 337.52796420581655
       },
       "policy_chosen_on_train": "model_cutoff",
       "test": {
         "model_cutoff": {
-          "threshold": 0.10416666666666667,
-          "reviews": 198,
-          "review_share": 0.05536912751677853,
-          "missed_fraud": 35,
-          "precision": 0.696969696969697,
-          "recall": 0.7976878612716763,
-          "cost_per_1000_postings": 153.24384787472036
+          "threshold": 0.10576923076923077,
+          "reviews": 245,
+          "review_share": 0.06851230425055928,
+          "missed_fraud": 50,
+          "precision": 0.5020408163265306,
+          "recall": 0.7109826589595376,
+          "cost_per_1000_postings": 208.33333333333334
         },
         "model_bayes_cutoff": {
           "threshold": 0.1,
-          "reviews": 198,
-          "review_share": 0.05536912751677853,
-          "missed_fraud": 35,
-          "precision": 0.696969696969697,
-          "recall": 0.7976878612716763,
-          "cost_per_1000_postings": 153.24384787472036
+          "reviews": 245,
+          "review_share": 0.06851230425055928,
+          "missed_fraud": 50,
+          "precision": 0.5020408163265306,
+          "recall": 0.7109826589595376,
+          "cost_per_1000_postings": 208.33333333333334
         },
         "top5pct": {
           "reviews": 179,
           "review_share": 0.05005592841163311,
-          "missed_fraud": 40,
-          "precision": 0.7430167597765364,
-          "recall": 0.7687861271676301,
-          "cost_per_1000_postings": 161.91275167785236
+          "missed_fraud": 64,
+          "precision": 0.6089385474860335,
+          "recall": 0.630057803468208,
+          "cost_per_1000_postings": 229.0268456375839
         },
         "rules": {
           "threshold": Infinity,
-          "reviews": 720,
-          "review_share": 0.20134228187919462,
-          "missed_fraud": 10,
-          "precision": 0.2263888888888889,
-          "recall": 0.9421965317919075,
-          "cost_per_1000_postings": 229.30648769574944
+          "reviews": 727,
+          "review_share": 0.20329977628635346,
+          "missed_fraud": 37,
+          "precision": 0.18707015130674004,
+          "recall": 0.7861271676300579,
+          "cost_per_1000_postings": 306.7673378076063
         },
         "rules_plus_model": {
-          "threshold": 0.08518518518518518,
-          "reviews": 766,
-          "review_share": 0.21420581655480983,
-          "missed_fraud": 2,
-          "precision": 0.22323759791122716,
-          "recall": 0.9884393063583815,
-          "cost_per_1000_postings": 219.7986577181208
+          "threshold": 0.10576923076923077,
+          "reviews": 742,
+          "review_share": 0.20749440715883669,
+          "missed_fraud": 33,
+          "precision": 0.18867924528301888,
+          "recall": 0.8092485549132948,
+          "cost_per_1000_postings": 299.7762863534676
         },
         "review_nothing": {
           "threshold": Infinity,
@@ -252,10 +252,10 @@
       "test_ci": {
         "rules": {
           "cost_per_1000": {
-            "estimate": 229.30648769574944,
+            "estimate": 306.7673378076063,
             "ci": [
-              143.76355549029586,
-              339.3447277205144
+              176.15362087326943,
+              524.6457181418433
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -265,10 +265,10 @@
             "p_not_better": null
           },
           "recall": {
-            "estimate": 0.9421965317919075,
+            "estimate": 0.7861271676300579,
             "ci": [
-              0.88425222529159,
-              0.9896412710161784
+              0.5855709459459459,
+              0.9563433338724459
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -278,10 +278,10 @@
             "p_not_better": null
           },
           "review_share": {
-            "estimate": 0.20134228187919462,
+            "estimate": 0.20329977628635346,
             "ci": [
-              0.13078784043355102,
-              0.285610254170248
+              0.133779982720079,
+              0.2915968793929893
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -293,82 +293,82 @@
         },
         "model_cutoff": {
           "cost_per_1000": {
-            "estimate": 153.24384787472036,
+            "estimate": 208.33333333333334,
             "ci": [
-              77.9172060503271,
-              278.7171604205656
+              89.33234167645148,
+              412.6673003915319
             ],
-            "diff_vs_baseline": -76.06263982102908,
+            "diff_vs_baseline": -98.43400447427294,
             "diff_ci": [
-              -147.97815551744043,
-              -11.67980894377123
+              -175.70540371843424,
+              -32.993974952083796
             ],
-            "p_not_better": 0.987
+            "p_not_better": 0.9985
           },
           "recall": {
-            "estimate": 0.7976878612716763,
+            "estimate": 0.7109826589595376,
             "ci": [
-              0.6783625730994152,
-              0.8995334928229665
+              0.5204923617585885,
+              0.915217932752179
             ],
-            "diff_vs_baseline": -0.1445086705202312,
+            "diff_vs_baseline": -0.07514450867052025,
             "diff_ci": [
-              -0.26820927072323725,
-              -0.03472121868978805
+              -0.18845755693581787,
+              0.01910828025477707
             ],
-            "p_not_better": 0.9975
+            "p_not_better": 0.937
           },
           "review_share": {
-            "estimate": 0.05536912751677853,
+            "estimate": 0.06851230425055928,
             "ci": [
-              0.03230996416669466,
-              0.08916828739233791
+              0.04301245617674756,
+              0.10466838263076178
             ],
-            "diff_vs_baseline": -0.1459731543624161,
+            "diff_vs_baseline": -0.13478747203579416,
             "diff_ci": [
-              -0.20815121136173767,
-              -0.09500716037161454
+              -0.1960682155684487,
+              -0.08872339595073085
             ],
             "p_not_better": 1.0
           }
         },
         "rules_plus_model": {
           "cost_per_1000": {
-            "estimate": 219.7986577181208,
+            "estimate": 299.7762863534676,
             "ci": [
-              142.71146615055233,
-              314.59664958587086
+              171.3328010018992,
+              511.1957236369499
             ],
-            "diff_vs_baseline": -9.507829977628631,
+            "diff_vs_baseline": -6.991051454138699,
             "diff_ci": [
-              -40.255288979638166,
-              12.487398783710859
+              -20.030439184750296,
+              2.5462209406064384
             ],
-            "p_not_better": 0.7585
+            "p_not_better": 0.919
           },
           "recall": {
-            "estimate": 0.9884393063583815,
+            "estimate": 0.8092485549132948,
             "ci": [
-              0.9720250255362615,
-              1.0
+              0.6036679994578477,
+              0.9815950920245399
             ],
-            "diff_vs_baseline": 0.046242774566473965,
+            "diff_vs_baseline": 0.023121387283236983,
             "diff_ci": [
-              0.0060606060606061,
-              0.10275187803800255
+              0.004273504273504258,
+              0.05344151852041595
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.0215
           },
           "review_share": {
-            "estimate": 0.21420581655480983,
+            "estimate": 0.20749440715883669,
             "ci": [
-              0.13922143527209305,
-              0.3033494426832431
+              0.13679331145234033,
+              0.29699877153513704
             ],
-            "diff_vs_baseline": 0.012863534675615212,
+            "diff_vs_baseline": 0.004194630872483229,
             "diff_ci": [
-              0.0050773234360182344,
-              0.02654344741393897
+              0.0015577771012756675,
+              0.007843688037012554
             ],
             "p_not_better": 0.0
           }
@@ -378,60 +378,60 @@
     {
       "miss_cost": 25,
       "review_cost": 1,
-      "threshold_from_train": 0.040864255519023014,
-      "threshold_rules_plus_model": 0.053272450532724495,
+      "threshold_from_train": 0.07756232686980609,
+      "threshold_rules_plus_model": 0.08362369337979095,
       "threshold_bayes": 0.04,
       "train_oof_cost_per_1000": {
-        "model_cutoff": 452.670581655481,
-        "top5pct": 539.3596196868009,
-        "rules": 500.69910514541385,
-        "rules_plus_model": 424.14709172259506
+        "model_cutoff": 429.9496644295302,
+        "top5pct": 528.8730425055928,
+        "rules": 453.02013422818794,
+        "rules_plus_model": 435.05313199105143
       },
-      "policy_chosen_on_train": "rules_plus_model",
+      "policy_chosen_on_train": "model_cutoff",
       "test": {
         "model_cutoff": {
-          "threshold": 0.040864255519023014,
-          "reviews": 1387,
-          "review_share": 0.38786353467561524,
-          "missed_fraud": 3,
-          "precision": 0.12256669069935111,
-          "recall": 0.9826589595375722,
-          "cost_per_1000_postings": 408.8366890380313
+          "threshold": 0.07756232686980609,
+          "reviews": 817,
+          "review_share": 0.2284675615212528,
+          "missed_fraud": 38,
+          "precision": 0.16523867809057527,
+          "recall": 0.7803468208092486,
+          "cost_per_1000_postings": 494.1275167785235
         },
         "model_bayes_cutoff": {
           "threshold": 0.04,
-          "reviews": 1387,
-          "review_share": 0.38786353467561524,
-          "missed_fraud": 3,
-          "precision": 0.12256669069935111,
-          "recall": 0.9826589595375722,
-          "cost_per_1000_postings": 408.8366890380313
+          "reviews": 817,
+          "review_share": 0.2284675615212528,
+          "missed_fraud": 38,
+          "precision": 0.16523867809057527,
+          "recall": 0.7803468208092486,
+          "cost_per_1000_postings": 494.1275167785235
         },
         "top5pct": {
           "reviews": 179,
           "review_share": 0.05005592841163311,
-          "missed_fraud": 40,
-          "precision": 0.7430167597765364,
-          "recall": 0.7687861271676301,
-          "cost_per_1000_postings": 329.6979865771812
+          "missed_fraud": 64,
+          "precision": 0.6089385474860335,
+          "recall": 0.630057803468208,
+          "cost_per_1000_postings": 497.48322147651004
         },
         "rules": {
           "threshold": Infinity,
-          "reviews": 720,
-          "review_share": 0.20134228187919462,
-          "missed_fraud": 10,
-          "precision": 0.2263888888888889,
-          "recall": 0.9421965317919075,
-          "cost_per_1000_postings": 271.25279642058166
+          "reviews": 727,
+          "review_share": 0.20329977628635346,
+          "missed_fraud": 37,
+          "precision": 0.18707015130674004,
+          "recall": 0.7861271676300579,
+          "cost_per_1000_postings": 461.9686800894855
         },
         "rules_plus_model": {
-          "threshold": 0.053272450532724495,
-          "reviews": 834,
-          "review_share": 0.2332214765100671,
-          "missed_fraud": 1,
-          "precision": 0.20623501199040767,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 240.2125279642058
+          "threshold": 0.08362369337979095,
+          "reviews": 758,
+          "review_share": 0.21196868008948547,
+          "missed_fraud": 32,
+          "precision": 0.18601583113456466,
+          "recall": 0.815028901734104,
+          "cost_per_1000_postings": 435.68232662192395
         },
         "review_nothing": {
           "threshold": Infinity,
@@ -446,10 +446,10 @@
       "test_ci": {
         "rules": {
           "cost_per_1000": {
-            "estimate": 271.25279642058166,
+            "estimate": 461.9686800894855,
             "ci": [
-              161.49740634117575,
-              426.127298277477
+              210.6197884414895,
+              923.6629605943924
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -459,10 +459,10 @@
             "p_not_better": null
           },
           "recall": {
-            "estimate": 0.9421965317919075,
+            "estimate": 0.7861271676300579,
             "ci": [
-              0.88425222529159,
-              0.9896412710161784
+              0.5855709459459459,
+              0.9563433338724459
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -472,10 +472,10 @@
             "p_not_better": null
           },
           "review_share": {
-            "estimate": 0.20134228187919462,
+            "estimate": 0.20329977628635346,
             "ci": [
-              0.13078784043355102,
-              0.285610254170248
+              0.133779982720079,
+              0.2915968793929893
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -487,82 +487,82 @@
         },
         "model_cutoff": {
           "cost_per_1000": {
-            "estimate": 408.8366890380313,
+            "estimate": 494.1275167785235,
             "ci": [
-              307.5149012393397,
-              494.0939868751889
+              229.76387458692042,
+              892.9132019364474
             ],
-            "diff_vs_baseline": 137.58389261744964,
+            "diff_vs_baseline": 32.158836689038026,
             "diff_ci": [
-              -70.3367819583584,
-              312.5215323547033
+              -152.57621958331583,
+              205.86296974393665
             ],
-            "p_not_better": 0.1465
+            "p_not_better": 0.4285
           },
           "recall": {
-            "estimate": 0.9826589595375722,
+            "estimate": 0.7803468208092486,
             "ci": [
-              0.9555555555555556,
-              1.0
+              0.5863208933294152,
+              0.9565284487385937
             ],
-            "diff_vs_baseline": 0.040462427745664664,
+            "diff_vs_baseline": -0.005780346820809301,
             "diff_ci": [
-              -0.007246376811594127,
-              0.09827038845128633
+              -0.05989422254392317,
+              0.04761904761904756
             ],
-            "p_not_better": 0.0915
+            "p_not_better": 0.5965
           },
           "review_share": {
-            "estimate": 0.38786353467561524,
+            "estimate": 0.2284675615212528,
             "ci": [
-              0.28927824917051453,
-              0.47441590815957513
+              0.12795561969229566,
+              0.33047243837458984
             ],
-            "diff_vs_baseline": 0.18652125279642062,
+            "diff_vs_baseline": 0.025167785234899348,
             "diff_ci": [
-              0.036962844464927175,
-              0.33460406474426996
+              -0.1197009686788331,
+              0.18083718335678822
             ],
-            "p_not_better": 0.002
+            "p_not_better": 0.3725
           }
         },
         "rules_plus_model": {
           "cost_per_1000": {
-            "estimate": 240.2125279642058,
+            "estimate": 435.68232662192395,
             "ci": [
-              155.5293896189664,
-              340.9175790463645
+              191.96075902172396,
+              896.4065990858675
             ],
-            "diff_vs_baseline": -31.040268456375856,
+            "diff_vs_baseline": -26.286353467561526,
             "diff_ci": [
-              -122.20093726309986,
-              30.537252422099357
+              -64.30365149051369,
+              1.1954343481542562
             ],
-            "p_not_better": 0.798
+            "p_not_better": 0.9695
           },
           "recall": {
-            "estimate": 0.9942196531791907,
+            "estimate": 0.815028901734104,
             "ci": [
-              0.9789473684210527,
-              1.0
+              0.6078339747113798,
+              0.9877356049966738
             ],
-            "diff_vs_baseline": 0.052023121387283155,
+            "diff_vs_baseline": 0.028901734104046173,
             "diff_ci": [
-              0.0060606060606061,
-              0.10812817768263303
+              0.006493506493506551,
+              0.06000602409638556
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.01
           },
           "review_share": {
-            "estimate": 0.2332214765100671,
+            "estimate": 0.21196868008948547,
             "ci": [
-              0.15206961025612933,
-              0.33064146170505293
+              0.13972659640443566,
+              0.30383436905410965
             ],
-            "diff_vs_baseline": 0.03187919463087249,
+            "diff_vs_baseline": 0.008668903803132011,
             "diff_ci": [
-              0.015151235396804096,
-              0.05847802976612326
+              0.00336288275493209,
+              0.016554528545399325
             ],
             "p_not_better": 0.0
           }
@@ -572,60 +572,60 @@
     {
       "miss_cost": 50,
       "review_cost": 1,
-      "threshold_from_train": 0.02910958904109589,
-      "threshold_rules_plus_model": 0.02910958904109589,
+      "threshold_from_train": 0.0213903743315508,
+      "threshold_rules_plus_model": 0.03592814371257485,
       "threshold_bayes": 0.02,
       "train_oof_cost_per_1000": {
-        "model_cutoff": 564.0380313199105,
-        "top5pct": 1028.7332214765102,
-        "rules": 734.8993288590603,
-        "rules_plus_model": 543.34451901566
+        "model_cutoff": 611.7869127516778,
+        "top5pct": 1007.760067114094,
+        "rules": 640.0307606263982,
+        "rules_plus_model": 579.1387024608501
       },
       "policy_chosen_on_train": "rules_plus_model",
       "test": {
         "model_cutoff": {
-          "threshold": 0.02910958904109589,
-          "reviews": 1985,
-          "review_share": 0.555089485458613,
-          "missed_fraud": 1,
-          "precision": 0.08664987405541562,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 569.0715883668904
+          "threshold": 0.0213903743315508,
+          "reviews": 2282,
+          "review_share": 0.6381431767337807,
+          "missed_fraud": 0,
+          "precision": 0.07581069237510955,
+          "recall": 1.0,
+          "cost_per_1000_postings": 638.1431767337807
         },
         "model_bayes_cutoff": {
           "threshold": 0.02,
-          "reviews": 1985,
-          "review_share": 0.555089485458613,
-          "missed_fraud": 1,
-          "precision": 0.08664987405541562,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 569.0715883668904
+          "reviews": 2282,
+          "review_share": 0.6381431767337807,
+          "missed_fraud": 0,
+          "precision": 0.07581069237510955,
+          "recall": 1.0,
+          "cost_per_1000_postings": 638.1431767337807
         },
         "top5pct": {
           "reviews": 179,
           "review_share": 0.05005592841163311,
-          "missed_fraud": 40,
-          "precision": 0.7430167597765364,
-          "recall": 0.7687861271676301,
-          "cost_per_1000_postings": 609.3400447427293
+          "missed_fraud": 64,
+          "precision": 0.6089385474860335,
+          "recall": 0.630057803468208,
+          "cost_per_1000_postings": 944.910514541387
         },
         "rules": {
           "threshold": Infinity,
-          "reviews": 720,
-          "review_share": 0.20134228187919462,
-          "missed_fraud": 10,
-          "precision": 0.2263888888888889,
-          "recall": 0.9421965317919075,
-          "cost_per_1000_postings": 341.1633109619687
+          "reviews": 727,
+          "review_share": 0.20329977628635346,
+          "missed_fraud": 37,
+          "precision": 0.18707015130674004,
+          "recall": 0.7861271676300579,
+          "cost_per_1000_postings": 720.6375838926175
         },
         "rules_plus_model": {
-          "threshold": 0.02910958904109589,
-          "reviews": 2108,
-          "review_share": 0.5894854586129754,
-          "missed_fraud": 1,
-          "precision": 0.08159392789373814,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 603.4675615212528
+          "threshold": 0.03592814371257485,
+          "reviews": 1595,
+          "review_share": 0.44602908277404923,
+          "missed_fraud": 30,
+          "precision": 0.0896551724137931,
+          "recall": 0.8265895953757225,
+          "cost_per_1000_postings": 865.4921700223714
         },
         "review_nothing": {
           "threshold": Infinity,
@@ -640,10 +640,10 @@
       "test_ci": {
         "rules": {
           "cost_per_1000": {
-            "estimate": 341.1633109619687,
+            "estimate": 720.6375838926175,
             "ci": [
-              183.12759339332726,
-              581.0497568272057
+              263.95150600740754,
+              1612.9074227532299
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -653,10 +653,10 @@
             "p_not_better": null
           },
           "recall": {
-            "estimate": 0.9421965317919075,
+            "estimate": 0.7861271676300579,
             "ci": [
-              0.88425222529159,
-              0.9896412710161784
+              0.5855709459459459,
+              0.9563433338724459
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -666,10 +666,10 @@
             "p_not_better": null
           },
           "review_share": {
-            "estimate": 0.20134228187919462,
+            "estimate": 0.20329977628635346,
             "ci": [
-              0.13078784043355102,
-              0.285610254170248
+              0.133779982720079,
+              0.2915968793929893
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -681,82 +681,82 @@
         },
         "model_cutoff": {
           "cost_per_1000": {
-            "estimate": 569.0715883668904,
+            "estimate": 638.1431767337807,
             "ci": [
-              410.8938344317406,
-              716.4335569330859
+              493.0810085059708,
+              763.2334087145425
             ],
-            "diff_vs_baseline": 227.9082774049217,
+            "diff_vs_baseline": -82.4944071588368,
             "diff_ci": [
-              -119.85547186751799,
-              510.5956399480175
+              -1022.8898111038922,
+              452.82231379632094
             ],
-            "p_not_better": 0.132
+            "p_not_better": 0.579
           },
           "recall": {
-            "estimate": 0.9942196531791907,
+            "estimate": 1.0,
             "ci": [
-              0.9789473684210527,
+              1.0,
               1.0
             ],
-            "diff_vs_baseline": 0.052023121387283155,
+            "diff_vs_baseline": 0.21387283236994215,
             "diff_ci": [
-              0.0060606060606061,
-              0.10812817768263303
+              0.043656666127554034,
+              0.41442905405405395
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.0005
           },
           "review_share": {
-            "estimate": 0.555089485458613,
+            "estimate": 0.6381431767337807,
             "ci": [
-              0.39726646085488987,
-              0.7045317962530134
+              0.4930810085059707,
+              0.7632334087145426
             ],
-            "diff_vs_baseline": 0.3537472035794184,
+            "diff_vs_baseline": 0.4348434004474273,
             "diff_ci": [
-              0.14285325241207594,
-              0.567081564946931
+              0.24759363942392704,
+              0.6261640346436043
             ],
             "p_not_better": 0.0
           }
         },
         "rules_plus_model": {
           "cost_per_1000": {
-            "estimate": 603.4675615212528,
+            "estimate": 865.4921700223714,
             "ci": [
-              453.5443651559659,
-              742.1006164956705
+              383.5575068197064,
+              1651.2911491997554
             ],
-            "diff_vs_baseline": 262.3042505592841,
+            "diff_vs_baseline": 144.8545861297539,
             "diff_ci": [
-              -76.6670247815499,
-              534.5626569061874
+              -158.6054942342654,
+              419.4846953945667
             ],
-            "p_not_better": 0.0795
+            "p_not_better": 0.34
           },
           "recall": {
-            "estimate": 0.9942196531791907,
+            "estimate": 0.8265895953757225,
             "ci": [
-              0.9789473684210527,
-              1.0
+              0.6190278601066983,
+              0.9877356049966738
             ],
-            "diff_vs_baseline": 0.052023121387283155,
+            "diff_vs_baseline": 0.040462427745664664,
             "diff_ci": [
-              0.0060606060606061,
-              0.10812817768263303
+              0.012498059006211138,
+              0.08088341550493022
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.0015
           },
           "review_share": {
-            "estimate": 0.5894854586129754,
+            "estimate": 0.44602908277404923,
             "ci": [
-              0.43974225463399336,
-              0.7283919410464859
+              0.27384679527237277,
+              0.6287328412525904
             ],
-            "diff_vs_baseline": 0.3881431767337808,
+            "diff_vs_baseline": 0.24272930648769578,
             "diff_ci": [
-              0.18983685076435092,
-              0.5880115553658395
+              0.04322042099288672,
+              0.4771963501017333
             ],
             "p_not_better": 0.0
           }
@@ -766,60 +766,60 @@
     {
       "miss_cost": 100,
       "review_cost": 1,
-      "threshold_from_train": 0.01358695652173913,
-      "threshold_rules_plus_model": 0.016967706622879036,
+      "threshold_from_train": 0.010107015457788348,
+      "threshold_rules_plus_model": 0.013966480446927373,
       "threshold_bayes": 0.01,
       "train_oof_cost_per_1000": {
-        "model_cutoff": 644.0855704697987,
-        "top5pct": 2007.4804250559284,
-        "rules": 1203.2997762863536,
-        "rules_plus_model": 635.4865771812081
+        "model_cutoff": 741.8204697986578,
+        "top5pct": 1965.5341163310961,
+        "rules": 1014.0520134228188,
+        "rules_plus_model": 718.8898210290828
       },
       "policy_chosen_on_train": "rules_plus_model",
       "test": {
         "model_cutoff": {
-          "threshold": 0.01358695652173913,
-          "reviews": 2463,
-          "review_share": 0.6887583892617449,
-          "missed_fraud": 1,
-          "precision": 0.06983353633779943,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 716.7225950782998
+          "threshold": 0.010107015457788348,
+          "reviews": 2692,
+          "review_share": 0.7527964205816555,
+          "missed_fraud": 0,
+          "precision": 0.06426448736998513,
+          "recall": 1.0,
+          "cost_per_1000_postings": 752.7964205816555
         },
         "model_bayes_cutoff": {
           "threshold": 0.01,
-          "reviews": 2463,
-          "review_share": 0.6887583892617449,
-          "missed_fraud": 1,
-          "precision": 0.06983353633779943,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 716.7225950782998
+          "reviews": 2692,
+          "review_share": 0.7527964205816555,
+          "missed_fraud": 0,
+          "precision": 0.06426448736998513,
+          "recall": 1.0,
+          "cost_per_1000_postings": 752.7964205816555
         },
         "top5pct": {
           "reviews": 179,
           "review_share": 0.05005592841163311,
-          "missed_fraud": 40,
-          "precision": 0.7430167597765364,
-          "recall": 0.7687861271676301,
-          "cost_per_1000_postings": 1168.6241610738255
+          "missed_fraud": 64,
+          "precision": 0.6089385474860335,
+          "recall": 0.630057803468208,
+          "cost_per_1000_postings": 1839.765100671141
         },
         "rules": {
           "threshold": Infinity,
-          "reviews": 720,
-          "review_share": 0.20134228187919462,
-          "missed_fraud": 10,
-          "precision": 0.2263888888888889,
-          "recall": 0.9421965317919075,
-          "cost_per_1000_postings": 480.98434004474274
+          "reviews": 727,
+          "review_share": 0.20329977628635346,
+          "missed_fraud": 37,
+          "precision": 0.18707015130674004,
+          "recall": 0.7861271676300579,
+          "cost_per_1000_postings": 1237.9753914988814
         },
         "rules_plus_model": {
-          "threshold": 0.016967706622879036,
-          "reviews": 2432,
-          "review_share": 0.680089485458613,
-          "missed_fraud": 1,
-          "precision": 0.07072368421052631,
-          "recall": 0.9942196531791907,
-          "cost_per_1000_postings": 708.0536912751678
+          "threshold": 0.013966480446927373,
+          "reviews": 2416,
+          "review_share": 0.6756152125279642,
+          "missed_fraud": 0,
+          "precision": 0.07160596026490067,
+          "recall": 1.0,
+          "cost_per_1000_postings": 675.6152125279642
         },
         "review_nothing": {
           "threshold": Infinity,
@@ -834,10 +834,10 @@
       "test_ci": {
         "rules": {
           "cost_per_1000": {
-            "estimate": 480.98434004474274,
+            "estimate": 1237.9753914988814,
             "ci": [
-              214.5873715152776,
-              922.5752755000683
+              368.12596143812533,
+              3002.6806904186487
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -847,10 +847,10 @@
             "p_not_better": null
           },
           "recall": {
-            "estimate": 0.9421965317919075,
+            "estimate": 0.7861271676300579,
             "ci": [
-              0.88425222529159,
-              0.9896412710161784
+              0.5855709459459459,
+              0.9563433338724459
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -860,10 +860,10 @@
             "p_not_better": null
           },
           "review_share": {
-            "estimate": 0.20134228187919462,
+            "estimate": 0.20329977628635346,
             "ci": [
-              0.13078784043355102,
-              0.285610254170248
+              0.133779982720079,
+              0.2915968793929893
             ],
             "diff_vs_baseline": 0.0,
             "diff_ci": [
@@ -875,82 +875,82 @@
         },
         "model_cutoff": {
           "cost_per_1000": {
-            "estimate": 716.7225950782998,
+            "estimate": 752.7964205816555,
             "ci": [
-              582.0151739097051,
-              830.2789373070588
+              642.2633239590604,
+              841.5887700464123
             ],
-            "diff_vs_baseline": 235.7382550335571,
+            "diff_vs_baseline": -485.1789709172259,
             "diff_ci": [
-              -265.43586269196027,
-              563.8561230007098
+              -2273.531286304376,
+              426.5596850139356
             ],
-            "p_not_better": 0.168
+            "p_not_better": 0.773
           },
           "recall": {
-            "estimate": 0.9942196531791907,
+            "estimate": 1.0,
             "ci": [
-              0.9789473684210527,
+              1.0,
               1.0
             ],
-            "diff_vs_baseline": 0.052023121387283155,
+            "diff_vs_baseline": 0.21387283236994215,
             "diff_ci": [
-              0.0060606060606061,
-              0.10812817768263303
+              0.043656666127554034,
+              0.41442905405405395
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.0005
           },
           "review_share": {
-            "estimate": 0.6887583892617449,
+            "estimate": 0.7527964205816555,
             "ci": [
-              0.5676676499508359,
-              0.798807700643429
+              0.6422633239590603,
+              0.8415887700464123
             ],
-            "diff_vs_baseline": 0.4874161073825503,
+            "diff_vs_baseline": 0.5494966442953021,
             "diff_ci": [
-              0.3111097290694632,
-              0.6609492698709959
+              0.39293023320543363,
+              0.7029177865916869
             ],
             "p_not_better": 0.0
           }
         },
         "rules_plus_model": {
           "cost_per_1000": {
-            "estimate": 708.0536912751678,
+            "estimate": 675.6152125279642,
             "ci": [
-              570.3061434780747,
-              822.8184778265078
+              541.630875671724,
+              790.9790375859054
             ],
-            "diff_vs_baseline": 227.06935123042507,
+            "diff_vs_baseline": -562.3601789709172,
             "diff_ci": [
-              -271.7745308318568,
-              557.4317857616312
+              -2370.819012808156,
+              359.29909449455465
             ],
-            "p_not_better": 0.1755
+            "p_not_better": 0.8175
           },
           "recall": {
-            "estimate": 0.9942196531791907,
+            "estimate": 1.0,
             "ci": [
-              0.9789473684210527,
+              1.0,
               1.0
             ],
-            "diff_vs_baseline": 0.052023121387283155,
+            "diff_vs_baseline": 0.21387283236994215,
             "diff_ci": [
-              0.0060606060606061,
-              0.10812817768263303
+              0.043656666127554034,
+              0.41442905405405395
             ],
-            "p_not_better": 0.019
+            "p_not_better": 0.0005
           },
           "review_share": {
-            "estimate": 0.680089485458613,
+            "estimate": 0.6756152125279642,
             "ci": [
-              0.5549310903907051,
-              0.793273891656748
+              0.5416308756717241,
+              0.7909790375859054
             ],
-            "diff_vs_baseline": 0.4787472035794184,
+            "diff_vs_baseline": 0.47231543624161076,
             "diff_ci": [
-              0.30172088416223547,
-              0.6561053701949218
+              0.29521034828310516,
+              0.6513323623847462
             ],
             "p_not_better": 0.0
           }
