@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from fraud_screening.data import load_postings
+from fraud_screening.evaluate import ranking_metrics
 from fraud_screening.features import Featurizer
 from fraud_screening.models import make_model
 from fraud_screening.reasons import reason_codes, rules_fired, shap_contributions
@@ -75,6 +76,23 @@ def main() -> None:
                 "rules_fired": rules_fired(flags.iloc[i]),
             }
         )
+    # the top reasons point at one oil-industry campaign; how much of the test PR-AUC does it carry?
+    text = (test.company_profile.fillna("") + " " + test.description.fillna("")).str.lower()
+    y_te = test.fraudulent.values
+    subsets = {
+        "all_test_postings": np.ones(len(test), bool),
+        "without_aker_solutions_campaign": ~text.str.contains("aker solutions").values,
+        "without_oil_and_energy_industry": ~test.industry.eq("Oil & Energy").values,
+    }
+    campaign_check = {
+        name: {
+            "postings": int(m.sum()),
+            "fraud": int(y_te[m].sum()),
+            "pr_auc": ranking_metrics(y_te[m], p[m])["pr_auc"],
+        }
+        for name, m in subsets.items()
+    }
+
     has_reason = np.mean([len(c) > 0 for c in codes])
     result = {
         "queue_size": k,
@@ -90,6 +108,7 @@ def main() -> None:
         "most_common_reasons": reason_counts.most_common(10),
         "rules_fired_in_queue": rule_counts.most_common(),
         "queue_with_no_rule_fired": int(sum(1 for i in range(len(flags)) if not rules_fired(flags.iloc[i]))),
+        "campaign_check": campaign_check,
         "examples": examples,
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
