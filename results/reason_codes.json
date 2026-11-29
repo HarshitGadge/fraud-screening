@@ -1,0 +1,173 @@
+{
+  "queue_size": 179,
+  "queue_fraud": 133,
+  "share_with_a_reason": 1.0,
+  "faithfulness": {
+    "mean_score_drop_top3": 0.20996520958348108,
+    "mean_score_drop_random3": 0.004324601913110188,
+    "median_score_drop_top3": 0.1263617595626111,
+    "median_score_drop_random3": 0.0,
+    "share_top3_drop_bigger": 0.9720670391061452
+  },
+  "most_common_reasons": [
+    [
+      "no company logo",
+      137
+    ],
+    [
+      "no company profile",
+      85
+    ],
+    [
+      "industry: Oil & Energy",
+      44
+    ],
+    [
+      "text mentions \"candidates encouraged\"",
+      19
+    ],
+    [
+      "text mentions \"aker\"",
+      17
+    ],
+    [
+      "text mentions \"offshore\"",
+      16
+    ],
+    [
+      "industry: Accounting",
+      16
+    ],
+    [
+      "text mentions \"data entry\"",
+      16
+    ],
+    [
+      "text mentions \"encouraged\"",
+      16
+    ],
+    [
+      "text mentions \"timejob\"",
+      14
+    ]
+  ],
+  "rules_fired_in_queue": [
+    [
+      "no logo and no company profile",
+      137
+    ],
+    [
+      "no logo and no screening questions",
+      128
+    ],
+    [
+      "high-risk industry",
+      60
+    ],
+    [
+      "scam phrasing in the text",
+      21
+    ],
+    [
+      "low education bar with a salary shown",
+      21
+    ],
+    [
+      "remote entry-level job with no logo",
+      3
+    ]
+  ],
+  "queue_with_no_rule_fired": 13,
+  "campaign_check": {
+    "all_test_postings": {
+      "postings": 3576,
+      "fraud": 173,
+      "pr_auc": 0.842258007300302
+    },
+    "without_aker_solutions_campaign": {
+      "postings": 3555,
+      "fraud": 152,
+      "pr_auc": 0.8052394279365054
+    },
+    "without_oil_and_energy_industry": {
+      "postings": 3524,
+      "fraud": 125,
+      "pr_auc": 0.7746021146378141
+    }
+  },
+  "examples": [
+    {
+      "title": "WEEKLY JOBS, Part Time Workers Required.",
+      "fraudulent": 1,
+      "score": 0.9999338096279345,
+      "reasons": [
+        "no company logo",
+        "text mentions \"earn\"",
+        "no company profile"
+      ],
+      "rules_fired": [
+        "no logo and no company profile",
+        "no logo and no screening questions",
+        "scam phrasing in the text"
+      ]
+    },
+    {
+      "title": "Weekend Staff Needed, Part Time Cash Jobs.",
+      "fraudulent": 1,
+      "score": 0.9998628780979789,
+      "reasons": [
+        "no company logo",
+        "text mentions \"earn\"",
+        "text mentions \"jobs\""
+      ],
+      "rules_fired": [
+        "no logo and no company profile",
+        "no logo and no screening questions",
+        "scam phrasing in the text"
+      ]
+    },
+    {
+      "title": "Operating Room RN  ",
+      "fraudulent": 1,
+      "score": 0.999821221424711,
+      "reasons": [
+        "text mentions \"using link\"",
+        "no company logo",
+        "text mentions \"link\""
+      ],
+      "rules_fired": [
+        "no logo and no company profile",
+        "no logo and no screening questions",
+        "scam phrasing in the text"
+      ]
+    },
+    {
+      "title": "Great Part Time Jobs & Cash In Hand Jobs.",
+      "fraudulent": 1,
+      "score": 0.9998193121149619,
+      "reasons": [
+        "text mentions \"earn\"",
+        "no company logo",
+        "text mentions \"jobs\""
+      ],
+      "rules_fired": [
+        "no logo and no company profile",
+        "no logo and no screening questions",
+        "scam phrasing in the text"
+      ]
+    },
+    {
+      "title": "Health + Safety Professional",
+      "fraudulent": 1,
+      "score": 0.9997997377752359,
+      "reasons": [
+        "text mentions \"leveraging career\"",
+        "industry: Oil & Energy",
+        "text mentions \"candidates encouraged\""
+      ],
+      "rules_fired": [
+        "high-risk industry"
+      ]
+    }
+  ]
+}
