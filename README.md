@@ -16,32 +16,45 @@ Every number in this section comes from [`results/metrics.json`](results/metrics
 
 | Review budget | Postings reviewed | Share of queue that is fraud | Share of all fraud caught |
 |---|---|---|---|
-| Top 2% by risk score | 72 | 97% | 40% |
-| **Top 5% by risk score** | **179** | **74%** | **77%** |
-| Top 10% by risk score | 358 | 44% | 92% |
-| SQL rules (any rule fires) | 720 | 23% | 94% |
+| Top 2% by risk score | 72 | 85% | 35% |
+| **Top 5% by risk score** | **179** | **61%** | **63%** |
+| Top 10% by risk score | 358 | 37% | 76% |
+| SQL rules (any rule fires) | 727 | 19% | 79% |
 
-The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **15× richer in fraud** than random review.
+The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **13× richer in fraud** than random review.
 
 | Model (unseen posters) | ROC-AUC | PR-AUC |
 |---|---|---|
-| Logistic regression (TF-IDF + metadata) | 0.979 | 0.837 |
-| LightGBM (TF-IDF + metadata), selected by CV | 0.975 | 0.842 |
+| Logistic regression (TF-IDF + metadata) | 0.917 | 0.637 |
+| LightGBM (TF-IDF + metadata), selected by CV | 0.887 | 0.639 |
 
-5-fold cross-validation on the training set (also grouped by poster) gave PR-AUC **0.66 ± 0.12**, so treat
-0.66–0.84 as the realistic range: fraud is concentrated in a few large scam operations and results vary with which ones land in a fold.
+5-fold cross-validation on the training set (also grouped by poster) gave PR-AUC **0.65 ± 0.10**, in line with the test set.
+
+**These numbers are lower than an earlier version of this project (test PR-AUC 0.842), on purpose.** The poster key used
+to be the company profile, else the description, and one fake oil-industry campaign slipped across it: its ads with a
+profile sat in training and the same ads without a profile sat in test (the reason codes below are how it was caught).
+Postings that share a description are now grouped with each other too. Refitting LightGBM on five different grouped
+splits ([`results/split_seeds.json`](results/split_seeds.json), `python experiments/split_seeds.py`) shows what changed:
+
+| Poster key | Test PR-AUC over 5 splits | Range |
+|---|---|---|
+| Profile, else description (old) | 0.78 mean | 0.63 to 0.84 |
+| Linked by profile or description (now) | 0.64 mean | 0.63 to 0.68 |
+
+The old 0.842 came from the luckiest of those five splits; the linked key gives lower numbers that barely depend on
+which posters land in the test set.
 
 ## Key findings
 
 1. **Missing information is the strongest signal.** In the training set, postings with no company profile are fraudulent
-   17.6% of the time vs 2.0% when a profile exists; postings without a company logo, 15.3% vs 2.0%.
+   17.5% of the time vs 1.9% when a profile exists; postings without a company logo, 15.0% vs 2.1%.
 2. **A random train/test split overstates performance.** 400 of the 866 fraud cases share the opening of their description (first 300 characters, ignoring case and punctuation) with another posting,
    and fraud comes from a small number of repeat posters. With the *same* logistic regression, a random split gives PR-AUC **0.957**;
-   holding out unseen posters gives **0.837**. All headline numbers above use the grouped split.
-3. **Rules catch most fraud but cost 4× the review effort.** The six SQL rules flag 20% of postings to catch 94% of fraud (23% precision).
-   At that same volume the model is no better (96% recall), but when the budget is tight the model wins: 5% of postings catches 77% of fraud.
-4. **The fraud the model misses looks legitimate.** Among fraud outside the top-5% queue, 63% have a company logo and 58% a company profile,
-   vs 22% and 21% among fraud that was caught. Catching these needs signals the dataset doesn't have (poster account age, domain verification, payment details).
+   holding out unseen posters gives **0.637**. All headline numbers above use the grouped split.
+3. **Rules catch most fraud but cost 4× the review effort.** The six SQL rules flag 20% of postings to catch 79% of fraud (19% precision).
+   At that same volume the model is no better (77% recall), but when the budget is tight the model wins: 5% of postings catches 63% of fraud.
+4. **The fraud the model misses looks legitimate.** Among the 64 fraud postings outside the top-5% queue, 72% have a company logo and 72% a company profile,
+   vs 5.5% and 6.4% among fraud that was caught. Catching these needs signals the dataset doesn't have (poster account age, domain verification, payment details).
 
 ## Why was a posting flagged? Reason codes
 
@@ -50,22 +63,21 @@ in plain words, plus the SQL rules that fired. From [`results/reason_codes.json`
 (`python experiments/reasons.py`):
 
 - **The reasons are faithful to the model.** Replacing a posting's top-3 reason features with the training average drops
-  its fraud score by 0.21 on average (median 0.13); replacing 3 random features it has drops it by 0.004. The top-3 drop is
-  bigger for 97% of the 179 queued postings.
-- **Most common reasons:** no company logo (137 of 179), no company profile (85), industry "Oil & Energy" (44).
-- **The model has learned a scam campaign, not just scam traits.** "Oil & Energy", "offshore" and the company name
-  "aker" are among the top reasons because one fake oil-industry campaign slipped through the poster split: in training its
-  ads carry a company profile, in test the same ads have no profile, so the poster key (profile, else description) puts
-  them in different groups. Leaving its 21 test postings out drops test PR-AUC from 0.842 to 0.805 (0.775 without the
-  whole Oil & Energy industry, where 48 of 52 test postings are fraud). Reason codes are how a reviewer catches a shortcut like this; a stricter poster key is the fix.
-- 13 of the 179 queued postings fire none of the six rules; those are where the model adds coverage the rules don't have.
+  its fraud score by 0.24 on average (median 0.17); replacing 3 random features it has drops it by 0.003. The top-3 drop is
+  bigger for all 179 queued postings.
+- **Most common reasons:** no company logo (160 of 179), no company profile (159), the text mentions "earn" (33).
+- **They exposed a leak in the split.** With the earlier poster key, "Oil & Energy", "offshore" and the company name
+  "aker" were among the top reasons, because one fake oil-industry campaign had its ads with a company profile in training
+  and the same ads without one in test. Leaving its 21 test postings out dropped test PR-AUC from 0.842 to 0.805. With
+  postings linked by description the whole campaign now sits in training: no test posting mentions it, and leaving the
+  Oil & Energy industry out of the test set barely moves PR-AUC (0.639 to 0.635).
+- 7 of the 179 queued postings fire none of the six rules; those are where the model adds coverage the rules don't have.
 
-Example (top of the test queue): *"Weekend Staff Needed, Part Time Cash Jobs."*: no company logo; text mentions "earn";
-text mentions "jobs".
+Example (top of the test queue): *"Tele RN"*: text mentions "using link"; no company logo; text mentions "link".
 
 ## Recommendation
 
-- Route the **top ~5% of new postings by model score** to manual review; that catches roughly three-quarters of fraud at a queue precision near 75%.
+- Route the **top ~5% of new postings by model score** to manual review; that catches roughly 60% of fraud at a queue precision near 60%.
 - Keep the **SQL rules as an explainable second layer** (e.g. auto-hold postings with no logo *and* no company profile), since they're easy to audit and explain to stakeholders.
 - Add **account-level signals** to close the gap on professional-looking scams, which is where most misses come from.
 
@@ -78,36 +90,34 @@ grouped out-of-fold scores; the test set is only used to check them. Numbers com
 
 | Test scores | Brier | ECE | Mean predicted (base rate 4.8%) | PR-AUC |
 |---|---|---|---|---|
-| LightGBM, raw | 0.0208 | 0.0198 | 2.9% | 0.842 |
-| Platt scaling | 0.0182 | 0.0192 | 5.1% | 0.842 |
-| Isotonic (picked on training Brier) | 0.0185 | 0.0254 | 5.5% | 0.821 |
+| LightGBM, raw | 0.0267 | 0.0190 | 2.9% | 0.639 |
+| Platt scaling | 0.0258 | 0.0251 | 6.5% | 0.639 |
+| Isotonic (picked on training Brier) | 0.0260 | 0.0217 | 6.5% | 0.600 |
 
 Test cost per 1,000 postings, with each policy's cutoff learned on training CV (lower is better):
 
 | Missed scam costs | Model cutoff | SQL rules | Rules + model | Top 5% | Training CV picks |
 |---|---|---|---|---|---|
-| 10 reviews | **153** | 229 | 220 | 162 | model cutoff |
-| 25 reviews | 409 | 271 | **240** | 330 | rules + model |
-| 50 reviews | 569 | **341** | 603 | 609 | rules + model |
-| 100 reviews | 717 | **481** | 708 | 1,169 | rules + model |
+| 10 reviews | **208** | 307 | 300 | 229 | model cutoff |
+| 25 reviews | 494 | 462 | **436** | 497 | model cutoff |
+| 50 reviews | **638** | 721 | 865 | 945 | rules + model |
+| 100 reviews | 753 | 1,238 | **676** | 1,840 | rules + model |
 
 ![Calibration and review-policy cost](images/calibration.png)
 
-- **When a miss is cheap, the model's cutoff wins.** At 10 reviews per miss it costs 76 units per 1,000 postings less than
-  the rules (poster-level 95% CI 12 to 148 cheaper).
-- **When a miss is expensive, the rules held up better on this test set.** None of the differences at 25, 50 or 100 is
-  significant (every paired CI crosses zero), but the cutoffs learned in training review 55–69% of test postings at 50
-  and 100, against 20% for the rules.
-- **Why the cutoff over-reviews:** the training folds are harder than the test set (CV PR-AUC 0.66 vs 0.84 on test), so
-  a cutoff tuned to catch fraud in CV is too low for the test set, and the calibrated scores over-predict fraud in the
-  1–5% band (left panel). Recalibrating on recent traffic, or reviewing by queue size rather than by probability, is the fix
-  a team would need before trusting a probability threshold.
+- **When a miss is cheap, the model's cutoff wins.** At 10 reviews per miss it costs 98 units per 1,000 postings less than
+  the rules (poster-level 95% CI 33 to 176 cheaper). It's the only difference whose interval excludes zero.
+- **The learned cutoffs transfer to new posters.** The model cutoff's cost on training CV is close to its test cost at
+  every miss cost (238 vs 208, 430 vs 494, 612 vs 638, 742 vs 753), so a threshold set on past data holds up.
+- **Expensive misses mean big queues.** At 50 and 100 reviews per miss the cheapest policies review 45% to 75% of
+  postings, against 20% for the rules: with a PR-AUC around 0.64, the last scams can only be caught by reviewing a lot
+  of legitimate postings. Every paired interval at 25, 50 and 100 crosses zero, so the test set can't separate the policies there.
 
 ## Method
 
 | Step | What | Where |
 |---|---|---|
-| 1 | Split by **poster** (company profile text, or description when the profile is missing) with `StratifiedGroupKFold`; 20% of posters held out | notebook §1 |
+| 1 | Split by **poster** (postings linked when they share a company profile or a description) with `StratifiedGroupKFold`; 20% of posters held out | notebook §1 |
 | 2 | Profile fraud rates by segment and missing fields (training set only) | §2 |
 | 3 | Six transparent screening rules in SQL; precision, recall and alert volume per rule | `src/fraud_screening/sql/rules.sql`, §3 |
 | 4 | TF-IDF (word 1–2-grams) on title/profile/description/requirements/benefits + one-hot metadata + missing-field flags; logistic regression vs LightGBM, 5-fold grouped CV, selected on PR-AUC | §4 |
@@ -157,7 +167,7 @@ CI runs ruff and the test suite on Python 3.10 to 3.13 for every pull request.
 
 ```
 src/fraud_screening/       the pipeline as a package
-  data.py                  load the CSV, verify its checksum, derive country and poster
+  data.py                  load the CSV, verify its checksum, derive country and poster groups
   split.py                 train/test split and CV folds grouped by poster
   rules.py, sql/rules.sql  screening rules run in DuckDB, with per-rule precision/recall
   reasons.py               TreeSHAP reason codes in plain words for flagged postings
@@ -168,6 +178,7 @@ src/fraud_screening/       the pipeline as a package
   calibration.py           Platt/isotonic calibration, Brier, ECE, cost-based cutoffs
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
 experiments/calibrate.py   calibration and review-policy cost study
+experiments/split_seeds.py test PR-AUC over five grouped splits, old vs linked poster key
 tests/                     unit and end-to-end tests on synthetic postings
 experiments/reasons.py     reason codes, faithfulness check, campaign check
 results/metrics.json       output of the last full run; source of the README numbers

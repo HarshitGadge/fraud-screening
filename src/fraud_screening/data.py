@@ -49,22 +49,60 @@ def normalise_text(text: object) -> str:
     return re.sub(r"\W+", " ", str(text).lower())[:300]
 
 
+def link_posters(profile: pd.Series, description: pd.Series, min_chars: int = 40) -> pd.Series:
+    """Group postings that share a company profile *or* a description.
+
+    The starting key is the profile when present, else the description. Keying on that alone let
+    one campaign straddle the split: its copies with a profile formed one group and the same ads
+    without a profile formed another. So groups that share a description are also merged, and a
+    poster is a connected set of postings. Descriptions shorter than ``min_chars`` after
+    normalising (boilerplate like "see website") don't merge groups.
+    """
+    base = pd.Series(
+        np.where(
+            profile.notna().to_numpy(),
+            "c:" + profile.map(normalise_text).to_numpy(dtype=object),
+            "d:" + description.map(normalise_text).to_numpy(dtype=object),
+        ),
+        index=profile.index,
+    )
+    n = len(base)
+    parent = np.arange(n)
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    desc = description.map(lambda v: normalise_text(v).strip() if isinstance(v, str) else "")
+    for keys, shortest in ((base, 0), (desc, min_chars)):
+        first: dict[str, int] = {}
+        for i, key in enumerate(keys.to_numpy()):
+            if len(key) < shortest or (shortest and not key):
+                continue
+            if key in first:
+                parent[find(i)] = find(first[key])
+            else:
+                first[key] = i
+    roots = np.array([find(i) for i in range(n)])
+    # name each poster after its first posting's starting key: readable, and unique per group
+    return pd.Series(base.to_numpy()[roots], index=profile.index)
+
+
 def add_derived_columns(df: pd.DataFrame) -> pd.DataFrame:
     """Add ``country`` and ``poster``.
 
-    A *poster* is the company profile text when present, otherwise the description text.
-    Copies of the same scam share a poster, so splitting by poster keeps them on one side.
+    A *poster* is a group of postings that share a company profile or a description (see
+    ``link_posters``). Copies of the same scam share a poster, so splitting by poster keeps them
+    on one side.
     """
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
         raise ValueError(f"missing columns: {missing}")
     df = df.copy()
     df["country"] = df["location"].fillna("").str.split(",").str[0].str.strip().replace("", "Unknown")
-    df["poster"] = np.where(
-        df["company_profile"].notna(),
-        "c:" + df["company_profile"].map(normalise_text),
-        "d:" + df["description"].map(normalise_text),
-    )
+    df["poster"] = link_posters(df["company_profile"], df["description"])
     return df
 
 
