@@ -113,6 +113,39 @@ Test cost per 1,000 postings, with each policy's cutoff learned on training CV (
   postings, against 20% for the rules: with a PR-AUC around 0.64, the last scams can only be caught by reviewing a lot
   of legitimate postings. Every paired interval at 25, 50 and 100 crosses zero, so the test set can't separate the policies there.
 
+## Do sentence embeddings or a fine-tuned transformer beat TF-IDF?
+
+No. Frozen sentence embeddings (MiniLM-L6, bge-small), TF-IDF plus embeddings, a fine-tuned MiniLM-L6 and a rank
+ensemble were each scored once on the same held-out posters, with a 95% interval from resampling whole posters and a
+paired interval for the difference from TF-IDF + LightGBM. The run is the `Text model experiment` workflow on GitHub
+Actions, which also logs every model to MLflow; numbers come from [`results/model_comparison.json`](results/model_comparison.json).
+
+| Model | Test PR-AUC (95% CI) | Difference from TF-IDF + LightGBM (95% CI) |
+|---|---|---|
+| TF-IDF + metadata, LightGBM (baseline) | 0.655 (0.488 to 0.841) | |
+| TF-IDF + metadata, logistic regression | 0.637 (0.461 to 0.822) | -0.018 (-0.090 to +0.035) |
+| MiniLM embeddings + metadata, LightGBM | 0.619 (0.441 to 0.816) | -0.036 (-0.109 to +0.023) |
+| bge-small embeddings + metadata, LightGBM | 0.612 (0.444 to 0.801) | -0.043 (-0.099 to +0.002) |
+| TF-IDF + bge-small, logistic regression | 0.578 (0.398 to 0.782) | **-0.077 (-0.173 to -0.007)** |
+| Rank ensemble (LightGBM + fine-tuned) | 0.567 (0.392 to 0.773) | **-0.089 (-0.167 to -0.006)** |
+| TF-IDF + MiniLM, logistic regression | 0.554 (0.350 to 0.802) | -0.102 (-0.265 to +0.038) |
+| bge-small embeddings + metadata, logistic regression | 0.465 (0.301 to 0.693) | **-0.190 (-0.342 to -0.064)** |
+| MiniLM embeddings + metadata, logistic regression | 0.456 (0.266 to 0.775) | -0.199 (-0.387 to +0.019) |
+| Fine-tuned MiniLM-L6 | 0.445 (0.307 to 0.636) | **-0.210 (-0.316 to -0.090)** |
+
+Bold differences have intervals that exclude zero.
+
+![Test PR-AUC by text representation](images/model_comparison.png)
+
+- **Nothing beats TF-IDF, and four are clearly worse.** The strongest signals are specific words and phrases ("using
+  link", "earn", "data entry") plus missing fields, which TF-IDF keeps and a sentence embedding averages away.
+- **Fine-tuning didn't help.** MiniLM-L6 (22M parameters, 3 epochs, 86 minutes on a 2-core CPU runner) did best on its
+  validation posters after one epoch (validation PR-AUC 0.30, then 0.27 and 0.27) and scores 0.445 on test. It also takes
+  about 30 ms per posting on CPU, against well under 0.1 ms for LightGBM on prepared features.
+- The baseline scores 0.655 here and 0.639 in `results/metrics.json` with the same code and library versions; running it
+  locally with 2 threads instead of 4 gives 0.639 both times, so the gap comes from the machine, and I haven't pinned it
+  down further. Every row in this table comes from one run, so the comparisons hold.
+
 ## Method
 
 | Step | What | Where |
@@ -178,6 +211,7 @@ src/fraud_screening/       the pipeline as a package
   calibration.py           Platt/isotonic calibration, Brier, ECE, cost-based cutoffs
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
 experiments/calibrate.py   calibration and review-policy cost study
+experiments/embed.py, finetune.py, compare.py  text-model comparison (run in Actions)
 experiments/split_seeds.py test PR-AUC over five grouped splits, old vs linked poster key
 tests/                     unit and end-to-end tests on synthetic postings
 experiments/reasons.py     reason codes, faithfulness check, campaign check

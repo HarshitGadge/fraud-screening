@@ -1,0 +1,93 @@
+name: Text model experiment
+
+# Runs the comparison behind results/model_comparison.json on GitHub's runners, where the
+# Hugging Face models can be downloaded. Re-run it from the Actions tab (workflow_dispatch)
+# once this file is on main.
+on:
+  push:
+    branches: [model-comparison]
+    paths: ["experiments/**", "src/**", ".github/workflows/experiment.yml"]
+  workflow_dispatch:
+
+env:
+  # Kaggle needs an account to download, so CI takes the published CSV from a public GitHub
+  # mirror and refuses it unless the SHA-256 matches data/README.md.
+  DATA_URL: https://media.githubusercontent.com/media/aghilissen/FakeJobDetection/master/data/fake_job_postings.csv
+  DATA_SHA256: 59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60
+  TORCH_INDEX: https://download.pytorch.org/whl/cpu
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p data
+          curl -fsSL "$DATA_URL" -o data/fake_job_postings.csv
+          echo "$DATA_SHA256  data/fake_job_postings.csv" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with: { name: data, path: data/fake_job_postings.csv, retention-days: 7 }
+
+  embed:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        include:
+          - { name: minilm, model: sentence-transformers/all-MiniLM-L6-v2 }
+          - { name: bge, model: BAAI/bge-small-en-v1.5 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/download-artifact@v4
+        with: { name: data, path: data }
+      - run: pip install torch --index-url "$TORCH_INDEX" && pip install -e ".[nlp]"
+      - run: mkdir -p emb && python experiments/embed.py --model "${{ matrix.model }}" --out "emb/${{ matrix.name }}.npz"
+      - uses: actions/upload-artifact@v4
+        with: { name: "emb-${{ matrix.name }}", path: "emb/${{ matrix.name }}.npz", retention-days: 7 }
+
+  finetune:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/download-artifact@v4
+        with: { name: data, path: data }
+      - run: pip install torch --index-url "$TORCH_INDEX" && pip install -e ".[nlp]"
+      - run: mkdir -p ft && python experiments/finetune.py --out ft/minilm_ft.npz
+      - uses: actions/upload-artifact@v4
+        with: { name: finetuned, path: ft/minilm_ft.npz, retention-days: 7 }
+
+  compare:
+    needs: [embed, finetune]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/download-artifact@v4
+        with: { name: data, path: data }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "emb-*", path: emb, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: finetuned, path: ft }
+      - run: pip install -e ".[tracking]" matplotlib
+      - run: |
+          python experiments/compare.py \
+            --embeddings minilm=emb/minilm.npz --embeddings bge=emb/bge.npz \
+            --finetuned ft/minilm_ft.npz --mlflow sqlite:///mlflow.db
+      - name: Print the results file
+        run: cat results/model_comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-comparison
+          path: |
+            results/model_comparison.json
+            images/model_comparison.png
+            mlflow.db
+          retention-days: 30
