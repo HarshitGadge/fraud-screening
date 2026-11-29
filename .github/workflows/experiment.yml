@@ -5,7 +5,7 @@ name: Text model experiment
 # once this file is on main.
 on:
   push:
-    branches: [model-upgrade-2]
+    branches: [model-comparison]
     paths: ["experiments/**", "src/**", ".github/workflows/experiment.yml"]
   workflow_dispatch:
 
