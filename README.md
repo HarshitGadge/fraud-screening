@@ -49,6 +49,40 @@ The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **
 - Keep the **SQL rules as an explainable second layer** (e.g. auto-hold postings with no logo *and* no company profile), since they're easy to audit and explain to stakeholders.
 - Add **account-level signals** to close the gap on professional-looking scams, which is where most misses come from.
 
+## Calibration and a cost-based review cutoff
+
+A review budget is a business choice, so instead of fixing it at 5% this asks: if a review costs 1 unit and a missed scam
+costs 10, 25, 50 or 100, which postings should be reviewed? Calibrators and cutoffs are fitted on the training set's
+grouped out-of-fold scores; the test set is only used to check them. Numbers come from
+[`results/calibration.json`](results/calibration.json), written by `python experiments/calibrate.py`.
+
+| Test scores | Brier | ECE | Mean predicted (base rate 4.8%) | PR-AUC |
+|---|---|---|---|---|
+| LightGBM, raw | 0.0208 | 0.0198 | 2.9% | 0.842 |
+| Platt scaling | 0.0182 | 0.0192 | 5.1% | 0.842 |
+| Isotonic (picked on training Brier) | 0.0185 | 0.0254 | 5.5% | 0.821 |
+
+Test cost per 1,000 postings, with each policy's cutoff learned on training CV (lower is better):
+
+| Missed scam costs | Model cutoff | SQL rules | Rules + model | Top 5% | Training CV picks |
+|---|---|---|---|---|---|
+| 10 reviews | **153** | 229 | 220 | 162 | model cutoff |
+| 25 reviews | 409 | 271 | **240** | 330 | rules + model |
+| 50 reviews | 569 | **341** | 603 | 609 | rules + model |
+| 100 reviews | 717 | **481** | 708 | 1,169 | rules + model |
+
+![Calibration and review-policy cost](images/calibration.png)
+
+- **When a miss is cheap, the model's cutoff wins.** At 10 reviews per miss it costs 76 units per 1,000 postings less than
+  the rules (poster-level 95% CI 12 to 148 cheaper).
+- **When a miss is expensive, the rules held up better on this test set.** None of the differences at 25, 50 or 100 is
+  significant (every paired CI crosses zero), but the cutoffs learned in training review 55–69% of test postings at 50
+  and 100, against 20% for the rules.
+- **Why the cutoff over-reviews:** the training folds are harder than the test set (CV PR-AUC 0.66 vs 0.84 on test), so
+  a cutoff tuned to catch fraud in CV is too low for the test set, and the calibrated scores over-predict fraud in the
+  1–5% band (left panel). Recalibrating on recent traffic, or reviewing by queue size rather than by probability, is the fix
+  a team would need before trusting a probability threshold.
+
 ## Method
 
 | Step | What | Where |
@@ -109,7 +143,10 @@ src/fraud_screening/       the pipeline as a package
   features.py              TF-IDF text + one-hot metadata + missing-field flags
   models.py                logistic regression and LightGBM
   evaluate.py              PR-AUC, ROC-AUC, precision/recall at a review budget
+  bootstrap.py             poster-level bootstrap CIs for paired comparisons
+  calibration.py           Platt/isotonic calibration, Brier, ECE, cost-based cutoffs
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
+experiments/calibrate.py   calibration and review-policy cost study
 tests/                     unit and end-to-end tests on synthetic postings
 results/metrics.json       output of the last full run; source of the README numbers
 analysis.ipynb             analysis notebook (executed, with outputs)
