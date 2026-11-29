@@ -78,6 +78,23 @@
     ]
   ],
   "queue_with_no_rule_fired": 13,
+  "campaign_check": {
+    "all_test_postings": {
+      "postings": 3576,
+      "fraud": 173,
+      "pr_auc": 0.842258007300302
+    },
+    "without_aker_solutions_campaign": {
+      "postings": 3555,
+      "fraud": 152,
+      "pr_auc": 0.8052394279365054
+    },
+    "without_oil_and_energy_industry": {
+      "postings": 3524,
+      "fraud": 125,
+      "pr_auc": 0.7746021146378141
+    }
+  },
   "examples": [
     {
       "title": "WEEKLY JOBS, Part Time Workers Required.",
