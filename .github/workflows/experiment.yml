@@ -81,6 +81,8 @@ jobs:
           python experiments/compare.py \
             --embeddings minilm=emb/minilm.npz --embeddings bge=emb/bge.npz \
             --finetuned ft/minilm_ft.npz --mlflow sqlite:///mlflow.db
+      - name: Print the results file
+        run: cat results/model_comparison.json
       - uses: actions/upload-artifact@v4
         with:
           name: model-comparison
