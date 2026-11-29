@@ -43,6 +43,26 @@ The base rate is 4.8%, so a 5% review budget produces a queue that is roughly **
 4. **The fraud the model misses looks legitimate.** Among fraud outside the top-5% queue, 63% have a company logo and 58% a company profile,
    vs 22% and 21% among fraud that was caught. Catching these needs signals the dataset doesn't have (poster account age, domain verification, payment details).
 
+## Why was a posting flagged? Reason codes
+
+Every posting in the top-5% queue gets its three strongest reasons, from TreeSHAP values on the LightGBM model, written
+in plain words, plus the SQL rules that fired. From [`results/reason_codes.json`](results/reason_codes.json)
+(`python experiments/reasons.py`):
+
+- **The reasons are faithful to the model.** Replacing a posting's top-3 reason features with the training average drops
+  its fraud score by 0.21 on average (median 0.13); replacing 3 random features it has drops it by 0.004. The top-3 drop is
+  bigger for 97% of the 179 queued postings.
+- **Most common reasons:** no company logo (137 of 179), no company profile (85), industry "Oil & Energy" (44).
+- **The model has learned a scam campaign, not just scam traits.** "Oil & Energy", "offshore" and the company name
+  "aker" are among the top reasons because one fake oil-industry campaign slipped through the poster split: in training its
+  ads carry a company profile, in test the same ads have no profile, so the poster key (profile, else description) puts
+  them in different groups. Leaving its 21 test postings out drops test PR-AUC from 0.842 to 0.805 (0.775 without the
+  whole Oil & Energy industry, where 48 of 52 test postings are fraud). Reason codes are how a reviewer catches a shortcut like this; a stricter poster key is the fix.
+- 13 of the 179 queued postings fire none of the six rules; those are where the model adds coverage the rules don't have.
+
+Example (top of the test queue): *"Weekend Staff Needed, Part Time Cash Jobs."*: no company logo; text mentions "earn";
+text mentions "jobs".
+
 ## Recommendation
 
 - Route the **top ~5% of new postings by model score** to manual review; that catches roughly three-quarters of fraud at a queue precision near 75%.
@@ -106,11 +126,13 @@ src/fraud_screening/       the pipeline as a package
   data.py                  load the CSV, verify its checksum, derive country and poster
   split.py                 train/test split and CV folds grouped by poster
   rules.py, sql/rules.sql  screening rules run in DuckDB, with per-rule precision/recall
+  reasons.py               TreeSHAP reason codes in plain words for flagged postings
   features.py              TF-IDF text + one-hot metadata + missing-field flags
   models.py                logistic regression and LightGBM
   evaluate.py              PR-AUC, ROC-AUC, precision/recall at a review budget
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
 tests/                     unit and end-to-end tests on synthetic postings
+experiments/reasons.py     reason codes, faithfulness check, campaign check
 results/metrics.json       output of the last full run; source of the README numbers
 analysis.ipynb             analysis notebook (executed, with outputs)
 analysis.py                same notebook as a script (jupytext)
