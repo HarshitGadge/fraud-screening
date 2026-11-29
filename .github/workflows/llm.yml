@@ -1,0 +1,58 @@
+name: LLM screener experiment
+
+# Scores a small balanced sample of held-out postings with a free OpenRouter model, zero-shot
+# and few-shot, and compares it with LightGBM on the same postings. Free models allow only a
+# few dozen requests a day, so progress is kept in the Actions cache: re-run this workflow on a
+# later day and it resumes where it stopped. Needs the OPENROUTER_API_KEY repository secret.
+on:
+  push:
+    branches: [llm-classifier]
+    paths: ["experiments/llm_classify.py", "src/fraud_screening/llm.py", ".github/workflows/llm.yml"]
+  workflow_dispatch:
+
+env:
+  DATA_URL: https://media.githubusercontent.com/media/aghilissen/FakeJobDetection/master/data/fake_job_postings.csv
+  DATA_SHA256: 59253295129d8b6a27607f9904f7d4ddf4dbb0ee35e079c7eb51b58b5e62bf60
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Download the dataset and check its checksum
+        run: |
+          curl -fsSL "$DATA_URL" -o data/fake_job_postings.csv
+          echo "$DATA_SHA256  data/fake_job_postings.csv" | sha256sum -c -
+      - name: Restore replies from earlier runs
+        uses: actions/cache/restore@v4
+        with:
+          path: results/llm_predictions.jsonl
+          key: llm-preds-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: llm-preds-v1-
+      - name: Score postings with the LLM
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add an OPENROUTER_API_KEY repository secret to run this experiment."
+            exit 1
+          fi
+          python experiments/llm_classify.py
+      - name: Save replies for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: results/llm_predictions.jsonl
+          key: llm-preds-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-results
+          path: |
+            results/llm_predictions.jsonl
+            results/llm_classifier.json
+          if-no-files-found: ignore
