@@ -20,7 +20,7 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: ruff check .
-      - run: ruff format --check src tests
+      - run: ruff format --check src tests experiments
       - run: pytest --cov=fraud_screening --cov-report=term-missing
       - name: Metrics file matches the documented schema
         run: |
