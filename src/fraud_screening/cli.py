@@ -1,4 +1,4 @@
-"""Command line: ``fraud-screening train --data data/fake_job_postings.csv``."""
+"""Command line: ``fraud-screening train`` for the evaluation, ``fraud-screening export`` for the scorer."""
 
 from __future__ import annotations
 
@@ -22,7 +22,15 @@ def main(argv: list[str] | None = None) -> int:
     tr.add_argument("--n-estimators", type=int, default=400)
     tr.add_argument("--no-verify", action="store_true", help="skip the dataset checksum (other data)")
     tr.add_argument("--save-model", action="store_true", help="also write model.joblib")
+    ex = sub.add_parser("export", help="build the scorer used by the API and the demo")
+    ex.add_argument("--data", default="data/fake_job_postings.csv")
+    ex.add_argument("--out", default="models/scorer.joblib")
+    ex.add_argument("--seed", type=int, default=42)
+    ex.add_argument("--n-estimators", type=int, default=400)
+    ex.add_argument("--no-verify", action="store_true", help="skip the dataset checksum (other data)")
     args = ap.parse_args(argv)
+    if args.cmd == "export":
+        return export(args)
 
     start = time.perf_counter()
     df = load_postings(args.data, verify=not args.no_verify)
@@ -49,6 +57,22 @@ def main(argv: list[str] | None = None) -> int:
     print(f"selected {metrics['selected_model']}: test PR-AUC {t['pr_auc']:.3f}, ROC-AUC {t['roc_auc']:.3f}")
     print(f"top 5% queue: {b['reviews']} reviews, precision {b['precision']:.3f}, recall {b['recall']:.3f}")
     print(f"wrote {out / 'metrics.json'} in {metrics['runtime_seconds']}s")
+    return 0
+
+
+def export(args) -> int:
+    from .scorer import build_scorer
+
+    df = load_postings(args.data, verify=not args.no_verify)
+    scorer = build_scorer(df, seed=args.seed, n_estimators=args.n_estimators)
+    scorer.save(args.out)
+    m = scorer.meta
+    print(f"held-out PR-AUC {m['test']['pr_auc']:.3f}, ROC-AUC {m['test']['roc_auc']:.3f}")
+    queue = f"review cutoff sends {m['test_review_share']:.1%} of held-out postings to review"
+    if m["test_review_precision"] is not None:
+        queue += f": precision {m['test_review_precision']:.3f}, recall {m['test_review_recall']:.3f}"
+    print(queue)
+    print(f"wrote {args.out} in {m['build_seconds']}s")
     return 0
 
 

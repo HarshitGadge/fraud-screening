@@ -146,6 +146,28 @@ Bold differences have intervals that exclude zero.
   locally with 2 threads instead of 4 gives 0.639 both times, so the gap comes from the machine, and I haven't pinned it
   down further. Every row in this table comes from one run, so the comparisons hold.
 
+## Score a posting: API and demo
+
+`fraud-screening export` trains the selected LightGBM model on the training posters only, calibrates it on out-of-fold
+scores (isotonic) and sets the review cutoff at the score that puts 5% of training postings in the queue. The same
+scorer sits behind a FastAPI service and a Streamlit demo; each answer has the fraud probability, the review decision,
+the top three reasons (TreeSHAP) and the SQL rules that fire. Numbers below come from
+[`results/serving.json`](results/serving.json), written by `python experiments/score_latency.py`.
+
+- **Held-out posters:** PR-AUC 0.639, the same model as the headline table. The cutoff, set on training postings only,
+  sends 6.1% of the held-out postings to review and catches 68% of their scams with 54% precision.
+- **Speed on a 4-core CPU:** 106 ms median (144 ms at p90) for one posting with its reasons and rules, 8.3 ms per
+  posting in a batch of 200. Building the scorer takes about five minutes.
+
+```bash
+pip install -e ".[serve,demo]"
+fraud-screening export                     # writes models/scorer.joblib
+uvicorn fraud_screening.api:app            # POST /score, POST /score/batch, GET /health
+curl -s localhost:8000/score -H 'content-type: application/json' \
+  -d '{"title": "Data Entry Clerk", "description": "Earn $500 weekly pay from home. No experience needed."}'
+streamlit run app/streamlit_app.py         # builds the scorer itself if models/scorer.joblib is missing
+```
+
 ## Method
 
 | Step | What | Where |
@@ -210,8 +232,11 @@ src/fraud_screening/       the pipeline as a package
   bootstrap.py             poster-level bootstrap CIs for paired comparisons
   calibration.py           Platt/isotonic calibration, Brier, ECE, cost-based cutoffs
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
+  scorer.py, api.py        the exported scorer and its FastAPI service
+app/streamlit_app.py       demo: paste a posting, see the decision and why
 experiments/calibrate.py   calibration and review-policy cost study
 experiments/embed.py, finetune.py, compare.py  text-model comparison (run in Actions)
+experiments/score_latency.py serving numbers and latency of the exported scorer
 experiments/split_seeds.py test PR-AUC over five grouped splits, old vs linked poster key
 tests/                     unit and end-to-end tests on synthetic postings
 experiments/reasons.py     reason codes, faithfulness check, campaign check
@@ -223,4 +248,4 @@ data/README.md             where to get the dataset
 archive/                   original team course notebook
 ```
 
-Tools: Python, pandas, scikit-learn, LightGBM, DuckDB (SQL), pytest, GitHub Actions, matplotlib/seaborn, Jupyter.
+Tools: Python, pandas, scikit-learn, LightGBM, DuckDB (SQL), FastAPI, Streamlit, pytest, GitHub Actions, matplotlib/seaborn, Jupyter.
