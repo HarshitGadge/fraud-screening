@@ -35,3 +35,13 @@ def test_train_end_to_end_on_synthetic_data(tmp_path, raw_postings, capsys):
     assert m["test"][m["selected_model"]]["roc_auc"] > 0.9
     assert (out / "model.joblib").exists()
     assert "top 5% queue" in capsys.readouterr().out
+
+
+def test_export_writes_a_scorer(tmp_path, raw_postings, capsys):
+    data = tmp_path / "postings.csv"
+    raw_postings.to_csv(data, index=False)
+    out = tmp_path / "models" / "scorer.joblib"
+    rc = main(["export", "--data", str(data), "--out", str(out), "--no-verify", "--n-estimators", "30"])
+    assert rc == 0
+    assert out.exists()
+    assert "review cutoff" in capsys.readouterr().out

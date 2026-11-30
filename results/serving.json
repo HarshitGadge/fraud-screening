@@ -1,0 +1,24 @@
+{
+  "scorer": {
+    "version": "0.2.0",
+    "model": "lightgbm",
+    "seed": 42,
+    "train_postings": 14304,
+    "test_postings": 3576,
+    "test": {
+      "roc_auc": 0.8870530762553951,
+      "pr_auc": 0.638621324851819
+    },
+    "review_budget": 0.05,
+    "test_review_share": 0.06096196868008948,
+    "test_review_precision": 0.5412844036697247,
+    "test_review_recall": 0.6820809248554913,
+    "build_seconds": 313.4
+  },
+  "latency": {
+    "postings": 200,
+    "single_ms_median": 105.9,
+    "single_ms_p90": 143.7,
+    "batch_ms_per_posting": 8.29
+  }
+}
