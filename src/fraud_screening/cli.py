@@ -68,10 +68,10 @@ def export(args) -> int:
     scorer.save(args.out)
     m = scorer.meta
     print(f"held-out PR-AUC {m['test']['pr_auc']:.3f}, ROC-AUC {m['test']['roc_auc']:.3f}")
-    print(
-        f"review cutoff sends {m['test_review_share']:.1%} of held-out postings to review: "
-        f"precision {m['test_review_precision']:.3f}, recall {m['test_review_recall']:.3f}"
-    )
+    queue = f"review cutoff sends {m['test_review_share']:.1%} of held-out postings to review"
+    if m["test_review_precision"] is not None:
+        queue += f": precision {m['test_review_precision']:.3f}, recall {m['test_review_recall']:.3f}"
+    print(queue)
     print(f"wrote {args.out} in {m['build_seconds']}s")
     return 0
 
