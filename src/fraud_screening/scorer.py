@@ -119,8 +119,9 @@ def build_scorer(df: pd.DataFrame, seed: int = 42, n_estimators: int = 400, budg
         "test": ranking_metrics(y_te, raw_te),
         "review_budget": budget,
         "test_review_share": float(flagged.mean()),
-        "test_review_precision": float(y_te[flagged].mean()) if flagged.any() else float("nan"),
-        "test_review_recall": float(y_te[flagged].sum() / y_te.sum()) if y_te.sum() else float("nan"),
+        # None, not NaN, when undefined, so the metadata stays valid JSON for the API's /health
+        "test_review_precision": float(y_te[flagged].mean()) if flagged.any() else None,
+        "test_review_recall": float(y_te[flagged].sum() / y_te.sum()) if y_te.sum() else None,
         "build_seconds": round(time.perf_counter() - start, 1),
     }
     return Scorer(fz, model, calibrator, cutoff, meta)

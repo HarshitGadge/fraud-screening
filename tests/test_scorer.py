@@ -48,7 +48,14 @@ def test_meta_reports_held_out_numbers(scorer, postings):
     m = scorer.meta
     assert m["train_postings"] + m["test_postings"] == len(postings)
     assert 0 <= m["test"]["pr_auc"] <= 1 + 1e-9
-    assert 0 < m["test_review_share"] < 1
+    # the cutoff comes from out-of-fold training scores, so on this small synthetic set the held-out
+    # queue can come out empty (it did on Python 3.10 in CI); precision is then None, not NaN
+    assert 0 <= m["test_review_share"] < 1
+    if m["test_review_share"] == 0:
+        assert m["test_review_precision"] is None
+    else:
+        assert 0 <= m["test_review_precision"] <= 1
+    assert 0 < scorer.cutoff < 1
 
 
 def test_save_and_load_round_trip(scorer, tmp_path):
