@@ -165,8 +165,12 @@ fraud-screening export                     # writes models/scorer.joblib
 uvicorn fraud_screening.api:app            # POST /score, POST /score/batch, GET /health
 curl -s localhost:8000/score -H 'content-type: application/json' \
   -d '{"title": "Data Entry Clerk", "description": "Earn $500 weekly pay from home. No experience needed."}'
-streamlit run app/streamlit_app.py         # builds the scorer itself if models/scorer.joblib is missing
+streamlit run app/streamlit_app.py         # loads app/scorer.joblib, the scorer from that run
 ```
+
+To put the demo online with Streamlit Community Cloud: create an app from this repository, branch `main`, main file
+path `app/streamlit_app.py`, Python 3.12 (the default). It installs `app/requirements.txt`, which pins the library
+versions that wrote `app/scorer.joblib`, plus `libgomp1` from `packages.txt` for LightGBM.
 
 ## Method
 
@@ -234,6 +238,7 @@ src/fraud_screening/       the pipeline as a package
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
   scorer.py, api.py        the exported scorer and its FastAPI service
 app/streamlit_app.py       demo: paste a posting, see the decision and why
+app/scorer.joblib          the exported scorer the demo loads (5 MB; rebuild with fraud-screening export)
 experiments/calibrate.py   calibration and review-policy cost study
 experiments/embed.py, finetune.py, compare.py  text-model comparison (run in Actions)
 experiments/score_latency.py serving numbers and latency of the exported scorer

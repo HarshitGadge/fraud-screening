@@ -1,24 +1,29 @@
 """Demo: paste a job posting and see whether it would go to review, and why.
 
-Run locally with ``streamlit run app/streamlit_app.py``. It loads ``models/scorer.joblib`` if you
-have exported one (``fraud-screening export``); otherwise it downloads the public dataset, checks
-its SHA-256 and builds the scorer once (about five minutes on a laptop), then reuses it.
+Run locally with ``streamlit run app/streamlit_app.py``. It loads the scorer committed next to it
+(``app/scorer.joblib``, written by ``fraud-screening export`` with the versions pinned in
+``app/requirements.txt``), or ``FRAUD_SCORER`` if set. Without one it downloads the public dataset,
+checks its SHA-256 and builds the scorer once (about five minutes on a laptop), then reuses it.
 """
 
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
 import urllib.request
 from pathlib import Path
 
 import streamlit as st
 
-from fraud_screening.data import EXPECTED_SHA256, load_postings
-from fraud_screening.scorer import Scorer, build_scorer
+# Streamlit Community Cloud runs this file from the repo root without installing the package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from fraud_screening.data import EXPECTED_SHA256, load_postings  # noqa: E402
+from fraud_screening.scorer import Scorer, build_scorer  # noqa: E402
 
 DATA_URL = "https://media.githubusercontent.com/media/aghilissen/FakeJobDetection/master/data/fake_job_postings.csv"
-SCORER_PATH = Path(os.environ.get("FRAUD_SCORER", "models/scorer.joblib"))
+SCORER_PATH = Path(os.environ.get("FRAUD_SCORER", Path(__file__).with_name("scorer.joblib")))
 
 EXAMPLES = {
     "Blank form": {},
