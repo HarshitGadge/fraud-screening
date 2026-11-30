@@ -1,4 +1,6 @@
-"""Record the exported scorer's held-out numbers and time it on real postings: one at a time (as the API sees them) and in a batch.
+"""Record the exported scorer's held-out numbers and time it on real postings.
+
+Postings are scored one at a time (as the API sees them) and in one batch.
 
 python experiments/score_latency.py --scorer models/scorer.joblib --n 200
 
