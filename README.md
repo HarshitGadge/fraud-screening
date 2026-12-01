@@ -161,16 +161,16 @@ the top three reasons (TreeSHAP) and the SQL rules that fire. Numbers below come
 
 ```bash
 pip install -e ".[serve,demo]"
-fraud-screening export                     # writes models/scorer.joblib
+fraud-screening export                     # rewrites models/scorer.joblib
 uvicorn fraud_screening.api:app            # POST /score, POST /score/batch, GET /health
 curl -s localhost:8000/score -H 'content-type: application/json' \
   -d '{"title": "Data Entry Clerk", "description": "Earn $500 weekly pay from home. No experience needed."}'
-streamlit run app/streamlit_app.py         # loads app/scorer.joblib, the scorer from that run
+streamlit run streamlit_app.py             # loads models/scorer.joblib
 ```
 
 To put the demo online with Streamlit Community Cloud: create an app from this repository, branch `main`, main file
-path `app/streamlit_app.py`, Python 3.12 (the default). It installs `app/requirements.txt`, which pins the library
-versions that wrote `app/scorer.joblib`, plus `libgomp1` from `packages.txt` for LightGBM.
+path `streamlit_app.py`, Python 3.12 (the default). It installs `requirements.txt`, which pins the library
+versions that wrote `models/scorer.joblib`, plus `libgomp1` from `packages.txt` for LightGBM.
 
 ## Method
 
@@ -237,8 +237,9 @@ src/fraud_screening/       the pipeline as a package
   calibration.py           Platt/isotonic calibration, Brier, ECE, cost-based cutoffs
   pipeline.py, cli.py      the end-to-end run behind `fraud-screening train`
   scorer.py, api.py        the exported scorer and its FastAPI service
-app/streamlit_app.py       demo: paste a posting, see the decision and why
-app/scorer.joblib          the exported scorer the demo loads (5 MB; rebuild with fraud-screening export)
+streamlit_app.py           demo: paste a posting, see the decision and why
+models/scorer.joblib       the exported scorer the demo and API load (5 MB; rebuild with fraud-screening export)
+requirements.txt           pinned demo dependencies for Streamlit Community Cloud
 experiments/calibrate.py   calibration and review-policy cost study
 experiments/embed.py, finetune.py, compare.py  text-model comparison (run in Actions)
 experiments/score_latency.py serving numbers and latency of the exported scorer

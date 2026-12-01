@@ -1,8 +1,8 @@
 """Demo: paste a job posting and see whether it would go to review, and why.
 
-Run locally with ``streamlit run app/streamlit_app.py``. It loads the scorer committed next to it
-(``app/scorer.joblib``, written by ``fraud-screening export`` with the versions pinned in
-``app/requirements.txt``), or ``FRAUD_SCORER`` if set. Without one it downloads the public dataset,
+Run locally with ``streamlit run streamlit_app.py``. It loads the committed scorer
+(``models/scorer.joblib``, written by ``fraud-screening export`` with the versions pinned in
+``requirements.txt``), or ``FRAUD_SCORER`` if set. Without one it downloads the public dataset,
 checks its SHA-256 and builds the scorer once (about five minutes on a laptop), then reuses it.
 """
 
@@ -17,13 +17,13 @@ from pathlib import Path
 import streamlit as st
 
 # Streamlit Community Cloud runs this file from the repo root without installing the package.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from fraud_screening.data import EXPECTED_SHA256, load_postings  # noqa: E402
 from fraud_screening.scorer import Scorer, build_scorer  # noqa: E402
 
 DATA_URL = "https://media.githubusercontent.com/media/aghilissen/FakeJobDetection/master/data/fake_job_postings.csv"
-SCORER_PATH = Path(os.environ.get("FRAUD_SCORER", Path(__file__).with_name("scorer.joblib")))
+SCORER_PATH = Path(os.environ.get("FRAUD_SCORER", Path(__file__).resolve().parent / "models" / "scorer.joblib"))
 
 EXAMPLES = {
     "Blank form": {},
