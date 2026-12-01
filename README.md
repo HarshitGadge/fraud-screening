@@ -1,6 +1,10 @@
 # Screening Fraudulent Job Postings: Rules vs. Machine Learning Under a Review Budget
 
 [![CI](https://github.com/HarshitGadge/fraud-screening/actions/workflows/ci.yml/badge.svg)](https://github.com/HarshitGadge/fraud-screening/actions/workflows/ci.yml)
+[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fraud-screening-6k9zsgntf5vu2bjgmvt8uj.streamlit.app/)
+
+**[Try the live demo](https://fraud-screening-6k9zsgntf5vu2bjgmvt8uj.streamlit.app/):** paste a job posting and see its fraud probability, whether it would go to a
+human reviewer, and the features that pushed it up.
 
 A trust & safety team can only manually review a small share of new job postings. This project answers:
 **which postings should reviewers look at first, and how much fraud does each approach catch for the same review effort?**
@@ -151,7 +155,8 @@ Bold differences have intervals that exclude zero.
 `fraud-screening export` trains the selected LightGBM model on the training posters only, calibrates it on out-of-fold
 scores (isotonic) and sets the review cutoff at the score that puts 5% of training postings in the queue. The same
 scorer sits behind a FastAPI service and a Streamlit demo; each answer has the fraud probability, the review decision,
-the top three reasons (TreeSHAP) and the SQL rules that fire. Numbers below come from
+the top three reasons (TreeSHAP) and the SQL rules that fire. The demo is live at
+[fraud-screening-6k9zsgntf5vu2bjgmvt8uj.streamlit.app](https://fraud-screening-6k9zsgntf5vu2bjgmvt8uj.streamlit.app/). Numbers below come from
 [`results/serving.json`](results/serving.json), written by `python experiments/score_latency.py`.
 
 - **Held-out posters:** PR-AUC 0.639, the same model as the headline table. The cutoff, set on training postings only,
